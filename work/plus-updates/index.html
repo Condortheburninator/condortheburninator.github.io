@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('os-max')==='1')document.documentElement.classList.add('os-max')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plus weekly updates | Condor</title>
+<meta name="description" content="Two days of copy-paste, now a Slack command. 2 days → 30 min a week.">
+<link rel="canonical" href="https://condortheburninator.github.io/work/plus-updates/">
+<link rel="alternate" type="text/markdown" href="/work/plus-updates.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Plus weekly updates | Condor">
+<meta property="og:description" content="Two days of copy-paste, now a Slack command. 2 days → 30 min a week.">
+<meta property="og:url" content="https://condortheburninator.github.io/work/plus-updates/">
+<meta property="og:image" content="https://condortheburninator.github.io/assets/img/142630b6884a4ef1ca4d19142360a2a8.png">
+<meta name="theme-color" content="#100E26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;family=Noto+Sans+JP:wght@500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}dc-host{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
+html,body{height:100%}
+body{margin:0;background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px;font-family:Inter,system-ui,sans-serif}
+.os-mb{position:fixed;left:0;right:0;top:0;z-index:20;height:36px;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(16,14,38,.94);border-bottom:1px solid #2C2860;color:#E9E6FF;font-size:13px}
+.os-mb a,.os-mb summary{color:#E9E6FF;text-decoration:none}
+.os-mb a:hover,.os-mb summary:hover{color:#FFFFFF}
+.os-mb .os-logo{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;color:#FFFFFF}
+.os-mb .os-right{margin-left:auto;display:flex;gap:22px;align-items:center}
+.os-mb .os-jp{font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#C9C2FF}
+.os-mb details{position:relative}
+.os-mb summary{list-style:none;cursor:pointer}
+.os-mb summary::-webkit-details-marker{display:none}
+.os-mb details[open] summary{padding:3px 8px;margin:0 -8px;border-radius:4px;background:#2B1FFF;color:#FFFFFF}
+.os-drop{position:absolute;left:-8px;top:29px;width:340px;padding:6px;border-radius:0 0 8px 8px;background:#F4F2FF;border:1px solid #3A3577;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.os-drop a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;color:#14112E;font-size:13px}
+.os-drop a:hover,.os-drop a[aria-current]{background:#2B1FFF;color:#FFFFFF}
+.os-mini{flex:0 0 20px;height:20px;border-radius:3px;border:1px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.7}
+.os-cols{position:fixed;top:46px;z-index:1;display:grid;grid-template-columns:84px 84px;gap:8px 4px;align-items:start}
+.os-cols.os-l{left:12px}.os-cols.os-r{right:12px}
+.os-gl{grid-column:1/-1;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#C9C2FF}
+.os-tile{display:block;width:44px;height:44px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-ic{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:6px 4px;border-radius:6px;border:1px dashed transparent;color:#FFFFFF;font-size:12px;text-align:center;text-decoration:none;text-shadow:0 1px 2px #100E26;overflow-wrap:anywhere}
+.os-ic:hover{background:rgba(201,194,255,.08);color:#FFFFFF}
+.os-ic[aria-current]{border-color:#C9C2FF;background:rgba(201,194,255,.14)}
+.os-g,.os-f,.os-d{box-sizing:border-box;border:1.5px solid #C9C2FF;color:#C9C2FF;font-family:'JetBrains Mono',monospace}
+.os-g{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:6px;background:#1C1940;font-size:13px}
+.os-f{display:flex;align-items:flex-end;justify-content:center;width:36px;height:44px;padding-bottom:5px;border-radius:3px;background:#1C1940;font-size:9px}
+.os-d{position:relative;width:46px;height:36px;margin-top:8px;border-radius:2px 6px 4px 4px;background:#2B1FFF}
+.os-d::before{content:'';position:absolute;left:-1.5px;top:-8px;width:20px;height:8px;border:1.5px solid #C9C2FF;border-bottom:0;border-radius:4px 4px 0 0;background:#2B1FFF}
+.os-wall{grid-column:1/-1;justify-self:center;width:172px;margin-bottom:6px;pointer-events:none}
+.os-win{position:fixed;z-index:5;left:204px;right:204px;top:52px;bottom:18px;display:flex;flex-direction:column;background:#F4F2FF;border:1px solid #3A3577;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#14112E;view-transition-name:os-win}
+.os-max .os-win{left:0;right:0;top:36px;bottom:0;border-radius:0;border-width:0}
+.os-win[hidden]{display:none}
+.os-win.os-small{left:50%;right:auto;top:calc(50% + 18px);bottom:auto;width:min(660px,calc(100% - 420px));max-height:calc(100% - 70px);transform:translate(-50%,-50%)}
+.os-max .os-win.os-small{left:0;right:0;top:36px;bottom:0;width:auto;max-height:none;transform:none}
+.os-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;background:#E6E2FF;border-bottom:1px solid #C9C2FF;font-family:'JetBrains Mono',monospace;font-size:12px;color:#3A3577}
+.os-dot{flex:0 0 11px;height:11px;border-radius:50%;background:#B3ABEA}
+.os-title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-bar button{border:0;background:none;padding:2px 7px;font:inherit;font-size:14px;line-height:1;color:#4A4580;cursor:pointer;border-radius:4px}
+.os-bar button:hover{background:rgba(58,53,119,.14)}
+.os-vapor{flex:0 0 3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.os-body{flex:1;min-height:0;overflow:auto;outline:none;scroll-behavior:smooth}
+.os-body .desk{min-height:0!important;background:none!important}
+.os-body .desk>header,.os-body #md{display:none!important}
+.os-body .desk>div{padding:0!important;gap:0!important;max-width:none!important}
+.os-body .desk>div>main{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}
+.os-body .desk>div>main>div:first-child,.os-body .desk>div>main>div:first-child+.vapor{display:none!important}
+.os-body section[aria-label="Screens"]{align-items:center}
+.os-body section[aria-label="Screens"]>:not(.reel){width:844px;max-width:100%}
+@media (min-width:901px) and (max-width:1320px){.os-body section[aria-label="Screens"] .reel{zoom:.9}.os-body section[aria-label="Screens"]>:not(.reel){width:760px}}
+@media (min-width:901px){html,body{overflow:hidden}}
+@media (max-width:900px){.os-win.os-small{width:auto;max-height:none;transform:none}.os-cols,.os-bar button,.os-mb .os-right{display:none}.os-mb{overflow-x:auto}.os-win{position:static;margin-top:36px;border-radius:0;border-width:0;box-shadow:none}.os-body{overflow:visible}}
+</style>
+<style>
+body{margin:0;background:#100E26}
+a{color:#2B1FFF}a:hover{color:#1A12A8}
+.desk{background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px}
+.rays{background:repeating-conic-gradient(from 0deg at 80% 55%,rgba(201,194,255,.18) 0deg .3deg,transparent .3deg 3.6deg);-webkit-mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%);mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%)}
+.art-duo{background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:cover;background-position:center 40%}
+.vapor{height:3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.reel{position:relative;width:842px;height:527px;border:1px solid #C9C2FF;border-radius:8px;overflow:hidden;background:#F4F2FF}
+.slide,.cap{position:absolute;inset:0;opacity:0;animation:fadeN 20s infinite}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+@keyframes fadeN{0%{opacity:0}2.00%{opacity:1}23.00%{opacity:1}26.50%{opacity:0}100%{opacity:0}}
+.tick{flex:1 1 0;height:3px;border-radius:2px;background:#DCD7FF;overflow:hidden}
+.tick span{display:block;height:100%;width:0;background:#2B1FFF;animation:fillN 20s infinite linear}
+@keyframes fillN{0%{width:0}25.00%{width:100%}25.10%{width:0}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.slide,.cap,.tick span{animation:none}.slide.d0,.cap.d0{opacity:1}}
+.roi{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid #DCD7FF}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://condortheburninator.github.io/#person",
+   "name": "Conner Ferguson",
+   "jobTitle": "AI engineer",
+   "url": "https://condortheburninator.github.io/",
+   "sameAs": [
+    "https://github.com/Condortheburninator",
+    "https://www.linkedin.com/in/connerferguson/",
+    "https://www.goodreads.com/user/show/16114291-condor"
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://condortheburninator.github.io/work/plus-updates/#work",
+   "name": "Plus weekly updates",
+   "description": "Two days of copy-paste, now a Slack command. 2 days → 30 min a week.",
+   "url": "https://condortheburninator.github.io/work/plus-updates/",
+   "dateCreated": "2026-10-06",
+   "author": {
+    "@id": "https://condortheburninator.github.io/#person"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "text/markdown",
+    "contentUrl": "https://condortheburninator.github.io/work/plus-updates.md"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="os-mb" aria-label="Site">
+  <a class="os-logo" href="/">CONDOR</a>
+  <details><summary>Work ▾</summary><div class="os-drop"><a href="/work/review-habits/"><span class="os-mini" style="background-position: 70% 90%;"></span>Weekly review and review loop<span class="os-when">Nov 2026</span></a><a href="/work/slack-mapping/"><span class="os-mini" style="background-position: 20% 80%;"></span>Slack channel mapping<span class="os-when">Nov 2026</span></a><a href="/work/compliance-audits/"><span class="os-mini" style="background-position: 60% 20%;"></span>Compliance audits<span class="os-when">Oct 2026</span></a><a href="/work/plus-updates/" aria-current="page"><span class="os-mini" style="background-position: 30% 55%;"></span>Plus weekly updates<span class="os-when">Oct 2026</span></a><a href="/work/account-events/"><span class="os-mini" style="background-position: 45% 40%;"></span>Win alerts<span class="os-when">Oct 2026</span></a><a href="/work/fee-recovery/"><span class="os-mini" style="background-position: 95% 10%;"></span>Fee recovery<span class="os-when">Sep 2026</span></a><a href="/work/abm-pages/"><span class="os-mini" style="background-position: 85% 70%;"></span>ABM landing pages<span class="os-when">Aug 2026</span></a><a href="/work/sonar/"><span class="os-mini" style="background-position: 10% 30%;"></span>SONAR<span class="os-when">May 2026</span></a><a href="/work/offboarding/"><span class="os-mini" style="background-position: 50% 60%;"></span>Offboarding<span class="os-when">Mar 2026</span></a></div></details>
+  <a href="/">About</a>
+  <a href="/teams/">By team</a>
+  <a href="/llms.txt">llms.txt</a>
+  <span class="os-right"><a href="https://github.com/Condortheburninator">GitHub</a><a href="https://www.linkedin.com/in/connerferguson/">LinkedIn</a><span class="os-jp" lang="ja">コンドル</span></span>
+</nav>
+<nav class="os-cols os-l" aria-label="Projects"><span class="os-gl">THE WORK · 9</span><a class="os-ic" href="/work/review-habits/"><span class="os-tile" aria-hidden="true" style="background-position: 70% 90%;"></span><span>Review loop</span></a><a class="os-ic" href="/work/slack-mapping/"><span class="os-tile" aria-hidden="true" style="background-position: 20% 80%;"></span><span>Slack mapping</span></a><a class="os-ic" href="/work/compliance-audits/"><span class="os-tile" aria-hidden="true" style="background-position: 60% 20%;"></span><span>Compliance audits</span></a><a class="os-ic" href="/work/plus-updates/" aria-current="page"><span class="os-tile" aria-hidden="true" style="background-position: 30% 55%;"></span><span>Plus updates</span></a><a class="os-ic" href="/work/account-events/"><span class="os-tile" aria-hidden="true" style="background-position: 45% 40%;"></span><span>Win alerts</span></a><a class="os-ic" href="/work/fee-recovery/"><span class="os-tile" aria-hidden="true" style="background-position: 95% 10%;"></span><span>Fee recovery</span></a><a class="os-ic" href="/work/abm-pages/"><span class="os-tile" aria-hidden="true" style="background-position: 85% 70%;"></span><span>ABM pages</span></a><a class="os-ic" href="/work/sonar/"><span class="os-tile" aria-hidden="true" style="background-position: 10% 30%;"></span><span>SONAR</span></a><a class="os-ic" href="/work/offboarding/"><span class="os-tile" aria-hidden="true" style="background-position: 50% 60%;"></span><span>Offboarding</span></a></nav>
+<nav class="os-cols os-r" aria-label="Sections and links"><img class="os-wall" src="/assets/img/58a573304d4fc109af33a960c1436b06.png" alt=""><a class="os-ic" href="/"><span class="os-f" aria-hidden="true">TXT</span><span>About me</span></a><a class="os-ic" href="/teams/"><span class="os-f" aria-hidden="true">SH</span><span>By team</span></a><a class="os-ic" href="/llms.txt"><span class="os-f" aria-hidden="true">TXT</span><span>llms.txt</span></a><a class="os-ic" href="https://github.com/Condortheburninator"><span class="os-f" aria-hidden="true">GIT</span><span>GitHub</span></a><a class="os-ic" href="https://www.linkedin.com/in/connerferguson/"><span class="os-g" aria-hidden="true">in</span><span>LinkedIn</span></a><a class="os-ic" href="https://www.goodreads.com/user/show/16114291-condor"><span class="os-g" aria-hidden="true">gr</span><span>Goodreads</span></a></nav>
+<div class="os-win" role="region" aria-label="Window">
+  <div class="os-bar"><span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span><span class="os-title">condortheburninator.github.io / work / plus-updates</span><button type="button" data-max aria-label="Maximise window">□</button><button type="button" data-close aria-label="Close window">×</button></div>
+  <div class="os-vapor"></div>
+  <div class="os-body" tabindex="-1">
+
+
+<div class="desk" style="box-sizing: border-box; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #14112E;">
+
+  <header style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 36px; padding: 0 18px; background: rgba(16,14,38,0.92); border-bottom: 1px solid #2C2860; color: #E9E6FF; font-size: 13px;">
+    <a href="/" style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.08em; color: #FFFFFF; text-decoration: none;">CONDOR</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">Work</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">About</a>
+    <a href="/work/plus-updates.md" style="color: #E9E6FF; text-decoration: none;">plus-updates.md</a>
+    <span style="margin-left: auto; display: flex; gap: 14px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><span lang="ja" style="font-family: 'Noto Sans JP', sans-serif;">コンドル</span></span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 24px 48px; align-items: flex-start; max-width: 1400px; margin: 0 auto;">
+    <main style="flex: 999 1 640px; min-width: 0; background: #F4F2FF; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #E6E2FF; border-bottom: 1px solid #C9C2FF;">
+        <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span>
+        <span style="flex: 1 1 auto; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3A3577;">condortheburninator.github.io / work/plus-updates</span>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+
+      <section style="position: relative; background: #100E26; color: #FFFFFF; overflow: hidden;">
+        <div aria-hidden="true" class="rays" style="position: absolute; inset: 0;"></div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 44px;">
+          <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 18px;">
+            <nav aria-label="Breadcrumb" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><a href="/" style="color: #C9C2FF;">work</a> / REPORT · PLUS · VERSION 2</nav>
+            <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 64px; line-height: 1.02;">Two Days of Copy-Paste, Now a Slack Command</h1>
+            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DAD6FF; max-width: 580px;">Postscript Plus is our white-glove service: strategists run a merchant's SMS marketing on their behalf and report back every week. Version 2 builds that update from the warehouse and meets strategists where they already work, in Slack and in Claude.</p>
+          </div>
+          <div aria-hidden="true" class="art-duo" style="flex: 1 1 220px; max-width: 280px; aspect-ratio: 1 / 1; border-radius: 6px; border: 1px solid #3A3577;"></div>
+        </div>
+        <dl style="position: relative; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2C2860;">
+          <div style="padding: 16px 20px 18px 44px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">ROLE</dt><dd style="margin: 4px 0 0; font-size: 14px;">Design, build, rollout with Plus</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">USED BY</dt><dd style="margin: 4px 0 0; font-size: 14px;">Plus strategists</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">STACK</dt><dd style="margin: 4px 0 0; font-size: 14px;">Python · Snowflake · Slack · Railway</dd></div>
+          <div style="padding: 16px 20px 18px 20px;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">WHEN</dt><dd style="margin: 4px 0 0; font-size: 14px;">2026-03 → now</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="Results" style="background: #FFFFFF; border-bottom: 1px solid #DCD7FF; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;">
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">MONDAY PREP</div><div style="display: flex; align-items: baseline; gap: 12px;"><span style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #8C86C2;">2 days</span><span style="font-size: 22px; color: #2B1FFF;">→</span><span style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; color: #2B1FFF;">30 min</span></div><div style="font-size: 13px; color: #3A3577;">per strategist, in the Plus team's own words</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">PER UPDATE</div><div style="display: flex; align-items: baseline; gap: 12px;"><span style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #8C86C2;">~30</span><span style="font-size: 22px; color: #2B1FFF;">→</span><span style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 52px; line-height: 1; color: #2B1FFF;">~5</span></div><div style="font-size: 13px; color: #3A3577;">minutes per merchant</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">TEAM TIME</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #2B1FFF;">~2,500 hrs</div><div style="font-size: 13px; color: #3A3577;">a year back, ~48 a week across ~115 brands</div></div>
+        <div class="roi" style=" border-right: 0;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">COVERAGE</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">~115</div><div style="font-size: 13px; color: #3A3577;">brand channels, every Monday</div></div>
+      </section>
+
+      <section aria-label="What it unlocked" style="background: #100E26; color: #FFFFFF; padding: 28px 44px 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+          <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 36px;">What it unlocked</h2>
+          <span style="font-size: 14px; color: #DAD6FF; text-align: right;">Meet strategists where they already are: Slack for the card, Claude for the follow-ups.</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Year over year in one click</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Replaced dashboard screenshots and hand-written bullets. The team's biggest time save.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Reports on a schedule</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">/plus-schedule posts a merchant's report to their channel on whatever cadence they want.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Ask Claude for any report</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">A Postscript-only Claude connector returns the same card, plus the numbers behind it for follow-up questions.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">RCS vs SMS lift</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Shows what RCS adds over the SMS fallback, the number Plus asked for most.</div></div>
+        </div>
+      </section>
+
+      <section aria-label="Screens" style="padding: 32px 44px 36px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="reel" role="img" aria-label="4 screens that change every five seconds: Any merchant, any date range, from Slack; The weekly update, built from the warehouse; Set it once, it posts every week; Or ask Claude, and keep asking. Demo data.">
+          <div class="slide d0" style="animation-delay: 0s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the Plus report form in Slack, demo data">
+  
+  
+  <div class="side" aria-hidden="true" style="background: #1C1940; border-right-color: #2C2860;">
+    <div class="h" style="font-size: 13px; color: #FFFFFF;">Postscript</div>
+    <div class="mono" style="font-size: 10px; color: #A9A3E6; margin-top: 6px;">CHANNELS</div>
+    <div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># general</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #2B1FFF; color: #FFFFFF;"># plus-weekly</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># ai-wins</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># onboarding</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># back-office</div>
+  </div>
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #DCD7FF; padding-bottom: 8px;"><span class="h" style="font-size: 16px;"># kettleandkin-plus</span><span class="mono" style="font-size: 11px; color: #4A4580;">/plus-report</span></div>
+      <div style="display: flex; justify-content: center; padding-top: 10px;">
+        <div class="card" style="width: 400px; padding: 18px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 16px 40px rgba(20,17,46,.2);">
+          <div class="h" style="font-size: 18px;">Plus report</div>
+          <div style="font-weight: 600; font-size: 11px;">Merchant</div><div class="field" style="color: #14112E;">Kettle &amp; Kin · 912204</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;"><div style="font-weight: 600; font-size: 11px;">From</div><div class="field" style="color: #14112E;">2026-11-17</div></div>
+            <div style="display: flex; flex-direction: column; gap: 6px;"><div style="font-weight: 600; font-size: 11px;">To</div><div class="field" style="color: #14112E;">2026-11-23</div></div>
+          </div>
+          <div style="font-weight: 600; font-size: 11px;">Compare to</div>
+          <div style="display: flex; gap: 6px;"><span class="pill">Preceding</span><span class="pill" style="background: #2B1FFF; color: #FFFFFF; border-color: #2B1FFF;">Year over year</span><span class="pill">Month over month</span></div>
+          <div style="display: flex; justify-content: flex-end; gap: 6px; margin-top: 4px;"><span class="pill">Cancel</span><span class="btn">Run report</span></div>
+        </div>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d1" style="animation-delay: 5s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the Plus weekly report card in Slack, demo data">
+  
+  
+  <div class="side" aria-hidden="true" style="background: #1C1940; border-right-color: #2C2860;">
+    <div class="h" style="font-size: 13px; color: #FFFFFF;">Postscript</div>
+    <div class="mono" style="font-size: 10px; color: #A9A3E6; margin-top: 6px;">CHANNELS</div>
+    <div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># general</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #2B1FFF; color: #FFFFFF;"># plus-weekly</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># ai-wins</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># onboarding</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># back-office</div>
+  </div>
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #DCD7FF; padding-bottom: 6px;"><span class="h" style="font-size: 15px;"># kettleandkin-plus</span><span class="mono" style="font-size: 10px; color: #4A4580;">/plus-report</span></div>
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 0 0 30px; height: 30px; border-radius: 6px; background: #2B1FFF;"></div>
+        <div class="card" style="flex: 1 1 auto; padding: 10px 14px; border-left: 3px solid #2B1FFF; display: flex; flex-direction: column; gap: 7px; font-size: 10.5px;">
+          <div class="h" style="font-size: 15px;">Kettle &amp; Kin · weekly update</div>
+          <div style="font-style: italic; color: #4A4580;">Nov 17-23  vs  Nov 10-16</div>
+          <div style="display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 3px;"><b>💰 Revenue Summary</b><span>Total <b>$48,210</b> <span style="color: #2B1FFF;">+12%</span></span><span>Campaigns $29,880 · Automations $16,140</span><span>AI campaigns $2,190</span></div>
+            <div style="display: flex; flex-direction: column; gap: 3px;"><b>📈 Growth</b><span>Opt-ins 1,204 <span style="color: #2B1FFF;">+8%</span></span><span>Opt-outs −312</span><span>Net +892</span></div>
+            <div style="display: flex; flex-direction: column; gap: 3px;"><b>✨ AI Summary</b><span style="color: #3A3577;">Black Friday early access drove most of the lift. Welcome flow CVR up for a third week.</span></div>
+            <div style="display: flex; flex-direction: column; gap: 3px;"><b>📱 RCS (Automations)</b><span>Rev $6,420 · CTR 2.4% <span style="color: #2B1FFF;">+29% vs SMS</span></span><span>EPM $0.11 <span style="color: #2B1FFF;">+38% vs SMS</span></span></div>
+          </div>
+          <div style="border-top: 1px solid #E6E2FF; padding-top: 6px; display: flex; flex-direction: column; gap: 2px;"><b>🔥 Top Campaigns</b><span>1. Black Friday early access · $11,240</span><span>2. Restock: field jacket · $6,080</span></div>
+          <div style="color: #8C86C2;">📝 Notes · [Opportunities &amp; next steps]</div>
+        </div>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d2" style="animation-delay: 10s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the Plus recurring report list in Slack, demo data">
+  
+  
+  <div class="side" aria-hidden="true" style="background: #1C1940; border-right-color: #2C2860;">
+    <div class="h" style="font-size: 13px; color: #FFFFFF;">Postscript</div>
+    <div class="mono" style="font-size: 10px; color: #A9A3E6; margin-top: 6px;">CHANNELS</div>
+    <div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># general</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #2B1FFF; color: #FFFFFF;"># plus-weekly</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># ai-wins</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># onboarding</div><div style="font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #C9C2FF;"># back-office</div>
+  </div>
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid #DCD7FF; padding-bottom: 8px;"><span class="h" style="font-size: 16px;"># kettleandkin-plus</span><span class="mono" style="font-size: 11px; color: #4A4580;">/plus-schedule</span></div>
+      <div class="h" style="font-size: 20px;">Recurring reports in this channel</div>
+      <div class="card" style="overflow: hidden;">
+        <table>
+          <thead><tr><th>MERCHANT</th><th>PERIOD</th><th>COMPARE</th><th>POSTS</th><th></th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight: 600;">Kettle &amp; Kin</td><td>Last week (Sun-Sat)</td><td>YoY</td><td>Mon 08:00 PT</td><td style="color: #2B1FFF;">Delete</td></tr>
+            <tr><td style="font-weight: 600;">Kettle &amp; Kin</td><td>Last complete month</td><td>MoM</td><td>1st · 09:00 PT</td><td style="color: #2B1FFF;">Delete</td></tr>
+            <tr><td style="font-weight: 600;">Northbound Cookware</td><td>Last 7 days</td><td>Preceding</td><td>Mon 07:00 PT</td><td style="color: #2B1FFF;">Delete</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div><span class="btn">➕ New schedule</span></div>
+      <div style="font-size: 11px; color: #4A4580;">Times start at 6:30 AM PT, after the data refreshes.</div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d3" style="animation-delay: 15s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the Plus report pulled through the Claude connector, demo data">
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="margin: -20px -24px; height: 500px; background: #F7F6FB; display: flex; flex-direction: column; gap: 12px; padding: 18px 60px;">
+        <div style="align-self: flex-end; max-width: 420px; background: #E6E2FF; border-radius: 12px; padding: 10px 14px; font-size: 12px;">Pull the Plus weekly report for Kettle &amp; Kin, September vs September last year.</div>
+        <div style="display: flex; align-items: center; gap: 8px;"><span class="pill" style="height: 22px; font-size: 10px;"><span class="mono" style="color: #2B1FFF; margin-right: 6px;">get_plus_report</span>Plus Weekly Updates</span><span style="font-size: 10px; color: #8C86C2;">shop: Kettle &amp; Kin · 2026-09-01 to 2026-09-30 · yoy</span></div>
+        <div class="card" style="padding: 10px 14px; border-left: 3px solid #2B1FFF; display: flex; flex-direction: column; gap: 5px; font-size: 10.5px;">
+          <b style="font-size: 13px;">Kettle &amp; Kin · Sep 1-30  vs  Sep 1-30, 2025</b>
+          <span>💰 Revenue <b>$171,400</b> <span style="color: #2B1FFF;">+24% YoY</span> · Campaigns $102,300 · Automations $61,800</span>
+          <span>📈 Opt-ins 4,880 <span style="color: #2B1FFF;">+15%</span> · Net +3,610</span>
+          <span>📱 RCS (Automations) CTR 2.6% <span style="color: #2B1FFF;">+31% vs SMS</span></span>
+        </div>
+        <div style="font-size: 12px; line-height: 1.55; color: #14112E; max-width: 560px;">Here's the update exactly as it posts in Slack. Revenue is up 24% on last September, mostly from campaigns. Want me to dig into which automations grew?</div>
+        <div style="align-self: flex-end; max-width: 420px; background: #E6E2FF; border-radius: 12px; padding: 10px 14px; font-size: 12px;">Why did the welcome flow drop?</div>
+        <div style="margin-top: auto; height: 40px; border: 1px solid #C9C2FF; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; padding: 0 14px; font-size: 11px; color: #8C86C2;">Reply to Claude…</div>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+        </div>
+        <div style="display: flex; gap: 8px;"><span class="tick"><span style="animation-delay: 0s;"></span></span><span class="tick"><span style="animation-delay: 5s;"></span></span><span class="tick"><span style="animation-delay: 10s;"></span></span><span class="tick"><span style="animation-delay: 15s;"></span></span></div>
+        <div style="position: relative; height: 20px; font-size: 13px; color: #3A3577;">
+          <span class="cap d0" style="animation-delay: 0s;"><b style="color: #2B1FFF;">1</b> · Any merchant, any date range, from Slack</span>
+          <span class="cap d1" style="animation-delay: 5s;"><b style="color: #2B1FFF;">2</b> · The weekly update, built from the warehouse</span>
+          <span class="cap d2" style="animation-delay: 10s;"><b style="color: #2B1FFF;">3</b> · Set it once, it posts every week</span>
+          <span class="cap d3" style="animation-delay: 15s;"><b style="color: #2B1FFF;">4</b> · Or ask Claude, and keep asking</span>
+        </div>
+        <div style="font-size: 12px; color: #4A4580;">Stand-ins, redrawn from the real Slack card with demo data.</div>
+      </section>
+
+      <section style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 24px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">One report, three ways in</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#1 QUERY</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">One warehouse query</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Revenue, growth, engagement and RCS for a shop over any window, in one parameterised query.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#2 COMPARE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Honest change %</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Preceding period, YoY or MoM. No baseline shows N/A, never a made-up 0%.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#3 SLACK</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">/plus-report</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Pick a merchant and a range, and the card posts to the channel.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#4 SCHEDULE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">/plus-schedule</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Recurring reports per channel, after the 06:30 PT data refresh.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#5 CLAUDE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Plus connector</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Same card in Claude, with the data behind it for "why did revenue drop?". Sign-in is Postscript-only.</p></div>
+        </div>
+      </section>
+
+      <section aria-label="How it got here" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it got here</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid #C9C2FF;">
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">BEFORE</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Command + heavy editing</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">A basic stats command whose output needed rewriting, about 30 min per merchant.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">V1 · 2026-03</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">The Monday report</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Built from the warehouse and posted to every brand channel each Monday.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #2B1FFF; margin-top: -2px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">V2 · 2026-10 → NOW</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Any range, wherever they work</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Custom windows, YoY and MoM, RCS lift, schedules, and a Claude connector.</span></li>
+        </ol>
+      </section>
+
+      <nav aria-label="More work" style="padding: 20px 44px; background: #E6E2FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em;">
+        <a href="/work/compliance-audits/" style="min-height: 44px; display: inline-flex; align-items: center;">← AUDIT · Compliance audits</a>
+        <a href="/work/account-events/" style="min-height: 44px; display: inline-flex; align-items: center;">ALERT · Win alerts →</a>
+      </nav>
+    </main>
+
+    <aside id="md" aria-label="This page as Markdown" style="flex: 1 1 340px; min-width: 0; max-width: 420px; background: #0E0C22; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #1C1940;">
+        <span style="flex: 1 1 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3ABEA;">plus-updates.md</span>
+        <a href="/work/plus-updates.md" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7DF9FF; min-height: 32px; display: inline-flex; align-items: center;">copy</a>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+      <pre style="margin: 0; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E9E6FF; white-space: pre-wrap;"><span style="color: #A9A3E6;">---</span>
+<span style="color: #A9A3E6;">title: Plus weekly updates</span>
+<span style="color: #A9A3E6;">verb: REPORT</span>
+<span style="color: #A9A3E6;">version: 2</span>
+<span style="color: #A9A3E6;">used_by: [Plus strategists]</span>
+<span style="color: #A9A3E6;">stack: [Python, Snowflake, Slack, Railway]</span>
+<span style="color: #A9A3E6;">when: 2026-03 → now</span>
+<span style="color: #A9A3E6;">done: 2026-10-06</span>
+<span style="color: #A9A3E6;">metric: 2 days → 30 min a week</span>
+<span style="color: #A9A3E6;">---</span>
+
+<span style="color: #7DF9FF;"># Two days of copy-paste, now a Slack command</span>
+
+Postscript Plus is a white-glove service: strategists run a merchant's SMS marketing on their behalf and send a weekly update.
+
+<span style="color: #7DF9FF;">## Results</span>
+- Monday prep: 2 days → 30 min per strategist
+- Per update: ~30 → ~5 min per merchant
+- ~2,500 hrs a year back (~48 a week, ~115 brands)
+- ~115 brand channels covered every Monday
+
+<span style="color: #7DF9FF;">## Unlocked</span>
+- Year over year in one click (live)
+- Reports on a schedule (live)
+- RCS vs SMS lift (live)
+- Ask Claude for any report, connector (live)
+
+<span style="color: #7DF9FF;">## Ways in</span>
+- /plus-report and /plus-schedule in Slack
+- Plus Weekly Updates connector in Claude
+
+<span style="color: #7DF9FF;">## Versions</span>
+Copy-paste → Monday report → any range in Slack or Claude (v2)</pre>
+      <div style="padding: 12px 18px 16px; font-size: 12px; line-height: 1.5; color: #A9A3E6; border-top: 1px solid #2C2860;">Served at <code style="color: #E9E6FF;">/work/plus-updates.md</code> and listed in <code style="color: #E9E6FF;">/llms.txt</code>.</div>
+    </aside>
+  </div>
+</div>
+
+  </div>
+</div>
+<script>
+(function () {
+  var win = document.querySelector('.os-win');
+  if (!win) return;
+  var root = document.documentElement;
+  win.querySelector('[data-max]').addEventListener('click', function () {
+    var on = root.classList.toggle('os-max');
+    try { sessionStorage.setItem('os-max', on ? '1' : '0'); } catch (e) {}
+  });
+  win.querySelector('[data-close]').addEventListener('click', function () { win.hidden = true; });
+  window.addEventListener('hashchange', function () {
+    if (!win.hidden) return;
+    win.hidden = false;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  });
+  var menu = document.querySelector('.os-mb details');
+  document.addEventListener('click', function (e) { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.open = false; });
+  if (!location.hash) win.querySelector('.os-body').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

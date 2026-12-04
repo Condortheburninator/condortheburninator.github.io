@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('os-max')==='1')document.documentElement.classList.add('os-max')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offboarding | Condor</title>
+<meta name="description" content="Turned off what churned merchants left behind. ~$1M a year, estimated.">
+<link rel="canonical" href="https://condortheburninator.github.io/work/offboarding/">
+<link rel="alternate" type="text/markdown" href="/work/offboarding.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offboarding | Condor">
+<meta property="og:description" content="Turned off what churned merchants left behind. ~$1M a year, estimated.">
+<meta property="og:url" content="https://condortheburninator.github.io/work/offboarding/">
+<meta property="og:image" content="https://condortheburninator.github.io/assets/img/142630b6884a4ef1ca4d19142360a2a8.png">
+<meta name="theme-color" content="#100E26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;family=Noto+Sans+JP:wght@500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}dc-host{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
+html,body{height:100%}
+body{margin:0;background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px;font-family:Inter,system-ui,sans-serif}
+.os-mb{position:fixed;left:0;right:0;top:0;z-index:20;height:36px;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(16,14,38,.94);border-bottom:1px solid #2C2860;color:#E9E6FF;font-size:13px}
+.os-mb a,.os-mb summary{color:#E9E6FF;text-decoration:none}
+.os-mb a:hover,.os-mb summary:hover{color:#FFFFFF}
+.os-mb .os-logo{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;color:#FFFFFF}
+.os-mb .os-right{margin-left:auto;display:flex;gap:22px;align-items:center}
+.os-mb .os-jp{font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#C9C2FF}
+.os-mb details{position:relative}
+.os-mb summary{list-style:none;cursor:pointer}
+.os-mb summary::-webkit-details-marker{display:none}
+.os-mb details[open] summary{padding:3px 8px;margin:0 -8px;border-radius:4px;background:#2B1FFF;color:#FFFFFF}
+.os-drop{position:absolute;left:-8px;top:29px;width:340px;padding:6px;border-radius:0 0 8px 8px;background:#F4F2FF;border:1px solid #3A3577;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.os-drop a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;color:#14112E;font-size:13px}
+.os-drop a:hover,.os-drop a[aria-current]{background:#2B1FFF;color:#FFFFFF}
+.os-mini{flex:0 0 20px;height:20px;border-radius:3px;border:1px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.7}
+.os-cols{position:fixed;top:46px;z-index:1;display:grid;grid-template-columns:84px 84px;gap:8px 4px;align-items:start}
+.os-cols.os-l{left:12px}.os-cols.os-r{right:12px}
+.os-gl{grid-column:1/-1;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#C9C2FF}
+.os-tile{display:block;width:44px;height:44px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-ic{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:6px 4px;border-radius:6px;border:1px dashed transparent;color:#FFFFFF;font-size:12px;text-align:center;text-decoration:none;text-shadow:0 1px 2px #100E26;overflow-wrap:anywhere}
+.os-ic:hover{background:rgba(201,194,255,.08);color:#FFFFFF}
+.os-ic[aria-current]{border-color:#C9C2FF;background:rgba(201,194,255,.14)}
+.os-g,.os-f,.os-d{box-sizing:border-box;border:1.5px solid #C9C2FF;color:#C9C2FF;font-family:'JetBrains Mono',monospace}
+.os-g{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:6px;background:#1C1940;font-size:13px}
+.os-f{display:flex;align-items:flex-end;justify-content:center;width:36px;height:44px;padding-bottom:5px;border-radius:3px;background:#1C1940;font-size:9px}
+.os-d{position:relative;width:46px;height:36px;margin-top:8px;border-radius:2px 6px 4px 4px;background:#2B1FFF}
+.os-d::before{content:'';position:absolute;left:-1.5px;top:-8px;width:20px;height:8px;border:1.5px solid #C9C2FF;border-bottom:0;border-radius:4px 4px 0 0;background:#2B1FFF}
+.os-wall{grid-column:1/-1;justify-self:center;width:172px;margin-bottom:6px;pointer-events:none}
+.os-win{position:fixed;z-index:5;left:204px;right:204px;top:52px;bottom:18px;display:flex;flex-direction:column;background:#F4F2FF;border:1px solid #3A3577;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#14112E;view-transition-name:os-win}
+.os-max .os-win{left:0;right:0;top:36px;bottom:0;border-radius:0;border-width:0}
+.os-win[hidden]{display:none}
+.os-win.os-small{left:50%;right:auto;top:calc(50% + 18px);bottom:auto;width:min(660px,calc(100% - 420px));max-height:calc(100% - 70px);transform:translate(-50%,-50%)}
+.os-max .os-win.os-small{left:0;right:0;top:36px;bottom:0;width:auto;max-height:none;transform:none}
+.os-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;background:#E6E2FF;border-bottom:1px solid #C9C2FF;font-family:'JetBrains Mono',monospace;font-size:12px;color:#3A3577}
+.os-dot{flex:0 0 11px;height:11px;border-radius:50%;background:#B3ABEA}
+.os-title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-bar button{border:0;background:none;padding:2px 7px;font:inherit;font-size:14px;line-height:1;color:#4A4580;cursor:pointer;border-radius:4px}
+.os-bar button:hover{background:rgba(58,53,119,.14)}
+.os-vapor{flex:0 0 3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.os-body{flex:1;min-height:0;overflow:auto;outline:none;scroll-behavior:smooth}
+.os-body .desk{min-height:0!important;background:none!important}
+.os-body .desk>header,.os-body #md{display:none!important}
+.os-body .desk>div{padding:0!important;gap:0!important;max-width:none!important}
+.os-body .desk>div>main{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}
+.os-body .desk>div>main>div:first-child,.os-body .desk>div>main>div:first-child+.vapor{display:none!important}
+.os-body section[aria-label="Screens"]{align-items:center}
+.os-body section[aria-label="Screens"]>:not(.reel){width:844px;max-width:100%}
+@media (min-width:901px) and (max-width:1320px){.os-body section[aria-label="Screens"] .reel{zoom:.9}.os-body section[aria-label="Screens"]>:not(.reel){width:760px}}
+@media (min-width:901px){html,body{overflow:hidden}}
+@media (max-width:900px){.os-win.os-small{width:auto;max-height:none;transform:none}.os-cols,.os-bar button,.os-mb .os-right{display:none}.os-mb{overflow-x:auto}.os-win{position:static;margin-top:36px;border-radius:0;border-width:0;box-shadow:none}.os-body{overflow:visible}}
+</style>
+<style>
+body{margin:0;background:#100E26}
+a{color:#2B1FFF}a:hover{color:#1A12A8}
+.desk{background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px}
+.rays{background:repeating-conic-gradient(from 0deg at 80% 55%,rgba(201,194,255,.18) 0deg .3deg,transparent .3deg 3.6deg);-webkit-mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%);mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%)}
+.art-duo{background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:cover;background-position:center 40%}
+.vapor{height:3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.reel{position:relative;width:842px;height:527px;border:1px solid #C9C2FF;border-radius:8px;overflow:hidden;background:#F4F2FF}
+.slide,.cap{position:absolute;inset:0;opacity:0;animation:fadeN 15s infinite}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+@keyframes fadeN{0%{opacity:0}2.67%{opacity:1}30.67%{opacity:1}35.33%{opacity:0}100%{opacity:0}}
+.tick{flex:1 1 0;height:3px;border-radius:2px;background:#DCD7FF;overflow:hidden}
+.tick span{display:block;height:100%;width:0;background:#2B1FFF;animation:fillN 15s infinite linear}
+@keyframes fillN{0%{width:0}33.33%{width:100%}33.43%{width:0}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.slide,.cap,.tick span{animation:none}.slide.d0,.cap.d0{opacity:1}}
+.roi{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid #DCD7FF}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://condortheburninator.github.io/#person",
+   "name": "Conner Ferguson",
+   "jobTitle": "AI engineer",
+   "url": "https://condortheburninator.github.io/",
+   "sameAs": [
+    "https://github.com/Condortheburninator",
+    "https://www.linkedin.com/in/connerferguson/",
+    "https://www.goodreads.com/user/show/16114291-condor"
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://condortheburninator.github.io/work/offboarding/#work",
+   "name": "Offboarding",
+   "description": "Turned off what churned merchants left behind. ~$1M a year, estimated.",
+   "url": "https://condortheburninator.github.io/work/offboarding/",
+   "dateCreated": "2026-03",
+   "author": {
+    "@id": "https://condortheburninator.github.io/#person"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "text/markdown",
+    "contentUrl": "https://condortheburninator.github.io/work/offboarding.md"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="os-mb" aria-label="Site">
+  <a class="os-logo" href="/">CONDOR</a>
+  <details><summary>Work ▾</summary><div class="os-drop"><a href="/work/review-habits/"><span class="os-mini" style="background-position: 70% 90%;"></span>Weekly review and review loop<span class="os-when">Nov 2026</span></a><a href="/work/slack-mapping/"><span class="os-mini" style="background-position: 20% 80%;"></span>Slack channel mapping<span class="os-when">Nov 2026</span></a><a href="/work/compliance-audits/"><span class="os-mini" style="background-position: 60% 20%;"></span>Compliance audits<span class="os-when">Oct 2026</span></a><a href="/work/plus-updates/"><span class="os-mini" style="background-position: 30% 55%;"></span>Plus weekly updates<span class="os-when">Oct 2026</span></a><a href="/work/account-events/"><span class="os-mini" style="background-position: 45% 40%;"></span>Win alerts<span class="os-when">Oct 2026</span></a><a href="/work/fee-recovery/"><span class="os-mini" style="background-position: 95% 10%;"></span>Fee recovery<span class="os-when">Sep 2026</span></a><a href="/work/abm-pages/"><span class="os-mini" style="background-position: 85% 70%;"></span>ABM landing pages<span class="os-when">Aug 2026</span></a><a href="/work/sonar/"><span class="os-mini" style="background-position: 10% 30%;"></span>SONAR<span class="os-when">May 2026</span></a><a href="/work/offboarding/" aria-current="page"><span class="os-mini" style="background-position: 50% 60%;"></span>Offboarding<span class="os-when">Mar 2026</span></a></div></details>
+  <a href="/">About</a>
+  <a href="/teams/">By team</a>
+  <a href="/llms.txt">llms.txt</a>
+  <span class="os-right"><a href="https://github.com/Condortheburninator">GitHub</a><a href="https://www.linkedin.com/in/connerferguson/">LinkedIn</a><span class="os-jp" lang="ja">コンドル</span></span>
+</nav>
+<nav class="os-cols os-l" aria-label="Projects"><span class="os-gl">THE WORK · 9</span><a class="os-ic" href="/work/review-habits/"><span class="os-tile" aria-hidden="true" style="background-position: 70% 90%;"></span><span>Review loop</span></a><a class="os-ic" href="/work/slack-mapping/"><span class="os-tile" aria-hidden="true" style="background-position: 20% 80%;"></span><span>Slack mapping</span></a><a class="os-ic" href="/work/compliance-audits/"><span class="os-tile" aria-hidden="true" style="background-position: 60% 20%;"></span><span>Compliance audits</span></a><a class="os-ic" href="/work/plus-updates/"><span class="os-tile" aria-hidden="true" style="background-position: 30% 55%;"></span><span>Plus updates</span></a><a class="os-ic" href="/work/account-events/"><span class="os-tile" aria-hidden="true" style="background-position: 45% 40%;"></span><span>Win alerts</span></a><a class="os-ic" href="/work/fee-recovery/"><span class="os-tile" aria-hidden="true" style="background-position: 95% 10%;"></span><span>Fee recovery</span></a><a class="os-ic" href="/work/abm-pages/"><span class="os-tile" aria-hidden="true" style="background-position: 85% 70%;"></span><span>ABM pages</span></a><a class="os-ic" href="/work/sonar/"><span class="os-tile" aria-hidden="true" style="background-position: 10% 30%;"></span><span>SONAR</span></a><a class="os-ic" href="/work/offboarding/" aria-current="page"><span class="os-tile" aria-hidden="true" style="background-position: 50% 60%;"></span><span>Offboarding</span></a></nav>
+<nav class="os-cols os-r" aria-label="Sections and links"><img class="os-wall" src="/assets/img/58a573304d4fc109af33a960c1436b06.png" alt=""><a class="os-ic" href="/"><span class="os-f" aria-hidden="true">TXT</span><span>About me</span></a><a class="os-ic" href="/teams/"><span class="os-f" aria-hidden="true">SH</span><span>By team</span></a><a class="os-ic" href="/llms.txt"><span class="os-f" aria-hidden="true">TXT</span><span>llms.txt</span></a><a class="os-ic" href="https://github.com/Condortheburninator"><span class="os-f" aria-hidden="true">GIT</span><span>GitHub</span></a><a class="os-ic" href="https://www.linkedin.com/in/connerferguson/"><span class="os-g" aria-hidden="true">in</span><span>LinkedIn</span></a><a class="os-ic" href="https://www.goodreads.com/user/show/16114291-condor"><span class="os-g" aria-hidden="true">gr</span><span>Goodreads</span></a></nav>
+<div class="os-win" role="region" aria-label="Window">
+  <div class="os-bar"><span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span><span class="os-title">condortheburninator.github.io / work / offboarding</span><button type="button" data-max aria-label="Maximise window">□</button><button type="button" data-close aria-label="Close window">×</button></div>
+  <div class="os-vapor"></div>
+  <div class="os-body" tabindex="-1">
+
+
+<div class="desk" style="box-sizing: border-box; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #14112E;">
+
+  <header style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 36px; padding: 0 18px; background: rgba(16,14,38,0.92); border-bottom: 1px solid #2C2860; color: #E9E6FF; font-size: 13px;">
+    <a href="/" style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.08em; color: #FFFFFF; text-decoration: none;">CONDOR</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">Work</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">About</a>
+    <a href="/work/offboarding.md" style="color: #E9E6FF; text-decoration: none;">offboarding.md</a>
+    <span style="margin-left: auto; display: flex; gap: 14px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><span lang="ja" style="font-family: 'Noto Sans JP', sans-serif;">コンドル</span></span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 24px 48px; align-items: flex-start; max-width: 1400px; margin: 0 auto;">
+    <main style="flex: 999 1 640px; min-width: 0; background: #F4F2FF; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #E6E2FF; border-bottom: 1px solid #C9C2FF;">
+        <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span>
+        <span style="flex: 1 1 auto; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3A3577;">condortheburninator.github.io / work/offboarding</span>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+
+      <section style="position: relative; background: #100E26; color: #FFFFFF; overflow: hidden;">
+        <div aria-hidden="true" class="rays" style="position: absolute; inset: 0;"></div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 44px;">
+          <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 18px;">
+            <nav aria-label="Breadcrumb" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><a href="/" style="color: #C9C2FF;">work</a> / OFFBOARD · MESSAGING · REVOPS · FINANCE</nav>
+            <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 64px; line-height: 1.02;">Turning Off What Churned Merchants Left Behind</h1>
+            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DAD6FF; max-width: 580px;">A merchant who leaves can keep costing us: a Shopify Plus subscription, a toll-free number, sometimes a short code. There was no offboarding process, so I ended up becoming the offboarding person, one cost at a time.</p>
+          </div>
+          <div aria-hidden="true" class="art-duo" style="flex: 1 1 220px; max-width: 280px; aspect-ratio: 1 / 1; border-radius: 6px; border: 1px solid #3A3577;"></div>
+        </div>
+        <dl style="position: relative; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2C2860;">
+          <div style="padding: 16px 20px 18px 44px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">ROLE</dt><dd style="margin: 4px 0 0; font-size: 14px;">Inactive rules, analysis and every removal list</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">USED BY</dt><dd style="margin: 4px 0 0; font-size: 14px;">Messaging · RevOps · Finance</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">STACK</dt><dd style="margin: 4px 0 0; font-size: 14px;">Snowflake · dbt · Google Sheets</dd></div>
+          <div style="padding: 16px 20px 18px 20px;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">WHEN</dt><dd style="margin: 4px 0 0; font-size: 14px;">2025-06 → 2026-03</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="Results" style="background: #FFFFFF; border-bottom: 1px solid #DCD7FF; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;">
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">SAVED</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #2B1FFF;">~$1M</div><div style="font-size: 13px; color: #3A3577;">a year across three costs, estimated</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">SHOPIFY PLUS</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">~$500k</div><div style="font-size: 13px; color: #3A3577;">a year from the first two cleanups</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">TOLL-FREE NUMBERS</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">~$350k</div><div style="font-size: 13px; color: #3A3577;">a year in numbers nobody was texting from</div></div>
+        <div class="roi" style=" border-right: 0;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">SHORT CODES</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">$180k+</div><div style="font-size: 13px; color: #3A3577;">a year in codes released after review</div></div>
+      </section>
+
+      <section aria-label="What it unlocked" style="background: #100E26; color: #FFFFFF; padding: 28px 44px 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+          <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 36px;">What it unlocked</h2>
+          <span style="font-size: 14px; color: #DAD6FF; text-align: right;">One definition of inactive, reused for every cost.</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Rules matched to risk</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">The easier a cost is to undo, the looser the rule. Short codes take 6-8 weeks to get back, so they got the strictest one.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Checked on the bill</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Every shop removed in the first Plus cleanup dropped off the next month's charges.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LEARNT</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">A miss, then a better rule</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Some toll-free numbers went too early. We restored the busiest shops before they noticed, then keyed off install and trial dates and ran a few days into the month.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LED TO</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">The start of fee recovery</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">The same rules later became the monthly Shopify Plus workflow, which has its own page.</div></div>
+        </div>
+      </section>
+
+      <section aria-label="Screens" style="padding: 32px 44px 36px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="reel" role="img" aria-label="3 screens that change every five seconds: Three costs, with stricter rules as they get harder to undo; Every list reviewed by RevOps, with an override to keep a shop; Plus is charged per merchant, so the last storefront has to go. Demo data.">
+          <div class="slide d0" style="animation-delay: 0s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the the three costs a churned merchant leaves behind and how strict each rule is, demo data">
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="margin: -20px -24px; height: 500px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; background: #F4F2FF;">
+        <div class="h" style="font-size: 22px;">Three costs a churned merchant leaves behind</div>
+        <div style="display: flex; gap: 12px; flex: 1 1 auto;"><div class="card" style="flex: 1 1 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; "><div class="k" style="font-size: 9px;">01 · 2025-08</div><div class="h" style="font-size: 19px;">Shopify Plus</div><div style="font-size: 11px; color: #3A3577; line-height: 1.45;">A monthly subscription per merchant with our app installed.</div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">IF WE GET IT WRONG</div><div style="font-size: 11px; font-weight: 600;">Reinstall the app. Minutes.</div></div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">RULE</div><div style="font-size: 11px; line-height: 1.45;">Inactive: quiet for 180 days, no payments in 60.</div></div></div><div class="card" style="flex: 1 1 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; "><div class="k" style="font-size: 9px;">02 · 2025-10</div><div class="h" style="font-size: 19px;">Toll-free numbers</div><div style="font-size: 11px; color: #3A3577; line-height: 1.45;">A small monthly charge per number, across a very long tail of shops.</div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">IF WE GET IT WRONG</div><div style="font-size: 11px; font-weight: 600;">Re-register the number. Slow.</div></div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">RULE</div><div style="font-size: 11px; line-height: 1.45;">Inactive, and past the first months after install or trial.</div></div></div><div class="card" style="flex: 1 1 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; border: 2px solid #2B1FFF;"><div class="k" style="font-size: 9px;">03 · 2025-11</div><div class="h" style="font-size: 19px;">Short codes</div><div style="font-size: 11px; color: #3A3577; line-height: 1.45;">The costliest per shop, and the hardest to get back.</div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">IF WE GET IT WRONG</div><div style="font-size: 11px; font-weight: 600;">6-8 weeks to get the same code back.</div></div><div style="border-top: 1px solid #E6E2FF; padding-top: 8px;"><div class="k" style="font-size: 8px;">RULE</div><div style="font-size: 11px; line-height: 1.45;">Churned, no live contract, near-zero traffic, and an account review.</div></div></div></div>
+        <div style="display: flex; align-items: center; gap: 10px;"><span class="k" style="font-size: 9px;">LOOSER</span><div style="flex: 1 1 auto; height: 2px; background: linear-gradient(90deg, #C9C2FF, #2B1FFF);"></div><span class="k" style="font-size: 9px; color: #2B1FFF;">STRICTER AS IT GETS HARDER TO UNDO</span></div>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d1" style="animation-delay: 5s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the short code review sheet with an override column, demo data">
+  
+  <div class="side" aria-hidden="true">
+    <div class="h" style="font-size: 13px; color: #2B1FFF;">Offboarding</div>
+    <div class="it on" style="width: 80%;"></div><div class="it" style="width: 60%;"></div><div class="it" style="width: 70%;"></div><div class="it" style="width: 50%;"></div><div class="it" style="width: 65%;"></div>
+  </div>
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; justify-content: space-between;"><span class="h" style="font-size: 22px;">Short code review</span><span style="font-size: 11px; color: #4A4580;">RevOps signs off before anything is released</span></div>
+      <div style="display: flex; gap: 6px;"><span class="pill" style="background: #14112E; color: #FFFFFF; border-color: #14112E;">Release</span><span class="pill">Keep</span><span class="pill">Selection logic</span><span class="pill">Traffic, last 30 days</span></div>
+      <div class="card" style="overflow: hidden;">
+        <table>
+          <thead><tr><th>SHOP</th><th>CHURNED</th><th>CONTRACT</th><th>LAST CAMPAIGN</th><th>TRAFFIC L30</th><th>OVERRIDE</th></tr></thead>
+          <tbody><tr><td style="font-weight: 600;">Juniper Field Co.</td><td class="mono" style="font-size: 10px;">2025-09</td><td style="font-size: 10px;">None</td><td class="mono" style="font-size: 10px;">2025-06</td><td class="mono" style="font-size: 10px;">0</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr><tr><td style="font-weight: 600;">Saltmarsh Outfitters</td><td class="mono" style="font-size: 10px;">2025-08</td><td style="font-size: 10px;">None</td><td class="mono" style="font-size: 10px;">2025-05</td><td class="mono" style="font-size: 10px;">3</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr><tr><td style="font-weight: 600;">Ridgeback Packs</td><td class="mono" style="font-size: 10px;">2025-10</td><td style="font-size: 10px;">None</td><td class="mono" style="font-size: 10px;">2025-08</td><td class="mono" style="font-size: 10px;">12</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr><tr><td style="font-weight: 600;">Oddfellow Soap</td><td class="mono" style="font-size: 10px;">2025-07</td><td style="font-size: 10px;">Ended</td><td class="mono" style="font-size: 10px;">2025-04</td><td class="mono" style="font-size: 10px;">0</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr><tr><td style="font-weight: 600;">Lumen Audio</td><td class="mono" style="font-size: 10px;">2025-10</td><td style="font-size: 10px;">None</td><td class="mono" style="font-size: 10px;">2025-09</td><td class="mono" style="font-size: 10px;">41</td><td><span class="chip" style="border: 1px solid #2B1FFF; color: #2B1FFF;">KEEP</span></td></tr><tr><td style="font-weight: 600;">Hush Blanket Co.</td><td class="mono" style="font-size: 10px;">2025-06</td><td style="font-size: 10px;">None</td><td class="mono" style="font-size: 10px;">2025-03</td><td class="mono" style="font-size: 10px;">0</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr><tr><td style="font-weight: 600;">Northbound Cookware</td><td class="mono" style="font-size: 10px;">2025-09</td><td style="font-size: 10px;">Ended</td><td class="mono" style="font-size: 10px;">2025-07</td><td class="mono" style="font-size: 10px;">2</td><td><span class="chip" style="background: #E6E2FF; color: #3A3577;">RELEASE</span></td></tr></tbody>
+        </table>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d2" style="animation-delay: 10s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the how per-merchant fees work across storefronts, demo data">
+  
+  <div class="side" aria-hidden="true">
+    <div class="h" style="font-size: 13px; color: #2B1FFF;">Fees</div>
+    <div class="it on" style="width: 80%;"></div><div class="it" style="width: 60%;"></div><div class="it" style="width: 70%;"></div><div class="it" style="width: 50%;"></div><div class="it" style="width: 65%;"></div>
+  </div>
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div class="h" style="font-size: 22px;">One merchant, many storefronts</div>
+      <div style="font-size: 12px; color: #3A3577; max-width: 560px; line-height: 1.5;">The subscription is charged once per merchant, not per storefront. It only stops when the <b>last</b> storefront with the app is removed.</div>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 4px;">
+        <div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 1</div><div style="font-size: 10px; font-weight: 600;">Main store</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 2</div><div style="font-size: 10px; font-weight: 600;">Expansion 1</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 3</div><div style="font-size: 10px; font-weight: 600;">Expansion 2</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 4</div><div style="font-size: 10px; font-weight: 600;">Expansion 3</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 5</div><div style="font-size: 10px; font-weight: 600;">Expansion 4</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 6</div><div style="font-size: 10px; font-weight: 600;">Expansion 5</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 7</div><div style="font-size: 10px; font-weight: 600;">Expansion 6</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 8</div><div style="font-size: 10px; font-weight: 600;">Expansion 7</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 9</div><div style="font-size: 10px; font-weight: 600;">Expansion 8</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 10</div><div style="font-size: 10px; font-weight: 600;">Expansion 9</div></div><div class="card" style="padding: 8px; background: #FFFFFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 11</div><div style="font-size: 10px; font-weight: 600;">Expansion 10</div></div><div class="card" style="padding: 8px; border: 2px solid #2B1FFF;"><div class="mono" style="font-size: 9px; color: #4A4580;">STORE 12</div><div style="font-size: 10px; font-weight: 600;">Expansion 11</div></div>
+      </div>
+      <div style="display: flex; gap: 12px; margin-top: 6px;">
+        <div class="card" style="flex: 1 1 0; padding: 10px 12px; font-size: 11px;"><div class="k" style="font-size: 9px;">REMOVE 11 OF 12</div><div class="h" style="font-size: 20px;">Saves nothing</div></div>
+        <div class="card" style="flex: 1 1 0; padding: 10px 12px; font-size: 11px; border-left: 3px solid #2B1FFF;"><div class="k" style="font-size: 9px;">REMOVE ALL 12</div><div class="h" style="font-size: 20px; color: #2B1FFF;">Subscription stops</div></div>
+      </div>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+        </div>
+        <div style="display: flex; gap: 8px;"><span class="tick"><span style="animation-delay: 0s;"></span></span><span class="tick"><span style="animation-delay: 5s;"></span></span><span class="tick"><span style="animation-delay: 10s;"></span></span></div>
+        <div style="position: relative; height: 20px; font-size: 13px; color: #3A3577;">
+          <span class="cap d0" style="animation-delay: 0s;"><b style="color: #2B1FFF;">1</b> · Three costs, with stricter rules as they get harder to undo</span>
+          <span class="cap d1" style="animation-delay: 5s;"><b style="color: #2B1FFF;">2</b> · Every list reviewed by RevOps, with an override to keep a shop</span>
+          <span class="cap d2" style="animation-delay: 10s;"><b style="color: #2B1FFF;">3</b> · Plus is charged per merchant, so the last storefront has to go</span>
+        </div>
+        <div style="font-size: 12px; color: #4A4580;">Stand-ins with demo data.</div>
+      </section>
+
+      <section style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 24px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it worked</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#1 DEFINE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">What inactive means</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Installed but quiet: few campaigns or automations in 180 days, no payments in 60 and past its first months.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#2 MATCH</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Each cost to a shop</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Inactive shops matched to the Plus charges, toll-free numbers and short codes, with carrier traffic as a last check.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#3 REVIEW</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">RevOps signs off</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">A sheet per list with an override column, so account owners could keep anyone mid-winback.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#4 REMOVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Hand to engineering</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Engineering removed each list. Plus went before month-end so the next bill reflected it.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#5 CHECK</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">The next bill</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Charges were checked the following month, and anything removed by mistake was restored.</p></div>
+        </div>
+      </section>
+
+      <section aria-label="How it got here" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it got here</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid #C9C2FF;">
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-06</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Toll-free numbers</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Started from the carrier's list of unused numbers and matched each one to a shop that had stopped sending.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-07 → 2025-08</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Shopify Plus joins</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">The same idea of inactive, pointed at Plus. The first cleanup was checked against the next bill.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-09 → 2025-10</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Lists out the door</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">The toll-free list went to engineering and a second Plus cleanup added merchants who'd cancelled.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-11</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">A miss, then better rules</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Some numbers went too early. The busiest shops were restored first and the date logic was fixed.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-11 → 2026-03</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Short codes</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">The strictest rules, a traffic check and an account review before each release.</span></li>
+        </ol>
+      </section>
+
+      <nav aria-label="More work" style="padding: 20px 44px; background: #E6E2FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em;">
+        <a href="/work/sonar/" style="min-height: 44px; display: inline-flex; align-items: center;">← SCAN · SONAR</a>
+        <a href="/" style="min-height: 44px; display: inline-flex; align-items: center;">All work →</a>
+      </nav>
+    </main>
+
+    <aside id="md" aria-label="This page as Markdown" style="flex: 1 1 340px; min-width: 0; max-width: 420px; background: #0E0C22; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #1C1940;">
+        <span style="flex: 1 1 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3ABEA;">offboarding.md</span>
+        <a href="/work/offboarding.md" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7DF9FF; min-height: 32px; display: inline-flex; align-items: center;">copy</a>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+      <pre style="margin: 0; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E9E6FF; white-space: pre-wrap;"><span style="color: #A9A3E6;">---</span>
+<span style="color: #A9A3E6;">title: Offboarding churned merchants</span>
+<span style="color: #A9A3E6;">verb: OFFBOARD</span>
+<span style="color: #A9A3E6;">used_by: [Messaging, RevOps, Finance]</span>
+<span style="color: #A9A3E6;">stack: [Snowflake, dbt, Google Sheets]</span>
+<span style="color: #A9A3E6;">when: 2025-06 → 2026-03</span>
+<span style="color: #A9A3E6;">done: 2026-03</span>
+<span style="color: #A9A3E6;">metric: ~$1M a year across three costs, estimated</span>
+<span style="color: #A9A3E6;">---</span>
+
+<span style="color: #7DF9FF;"># Turning off what churned merchants left behind</span>
+
+A merchant who leaves can keep costing us: a Shopify Plus subscription, a toll-free number, sometimes a short code. There was no offboarding process, so I ended up becoming the offboarding person, one cost at a time.
+
+<span style="color: #7DF9FF;">## Results</span>
+- ~$1M a year across three costs, estimated
+- Shopify Plus: ~$500k a year from the first two cleanups
+- Toll-free numbers: ~$350k a year
+- Short codes: $180k+ a year
+
+<span style="color: #7DF9FF;">## Unlocked</span>
+- Rules matched to how hard each cost is to undo (live)
+- First Plus cleanup checked against the next bill (live)
+- A toll-free timing miss, restored and turned into better rules (learnt)
+- Led to the monthly Shopify Plus workflow (see Fee recovery)
+
+<span style="color: #7DF9FF;">## How it worked</span>
+1. Define: installed but quiet, no recent payments, past its first months
+2. Match: each inactive shop to its Plus charge, toll-free number and short code
+3. Review: RevOps signs off, with an override to keep a shop
+4. Remove: engineering removes each list, Plus before month-end
+5. Check: the next bill, restoring anything removed by mistake
+
+<span style="color: #7DF9FF;">## Timeline</span>
+- 2025-06: toll-free numbers
+- 2025-07 → 2025-08: Shopify Plus joins, first cleanup checked on the bill
+- 2025-09 → 2025-10: toll-free list out, second Plus cleanup
+- 2025-11: a toll-free timing miss, restored, rules fixed
+- 2025-11 → 2026-03: short codes
+
+<span style="color: #7DF9FF;">## Related</span>
+Fee recovery: the later, automated Shopify Plus workflow. Its savings are counted there, not here.</pre>
+      <div style="padding: 12px 18px 16px; font-size: 12px; line-height: 1.5; color: #A9A3E6; border-top: 1px solid #2C2860;">Served at <code style="color: #E9E6FF;">/work/offboarding.md</code> and listed in <code style="color: #E9E6FF;">/llms.txt</code>.</div>
+    </aside>
+  </div>
+</div>
+
+  </div>
+</div>
+<script>
+(function () {
+  var win = document.querySelector('.os-win');
+  if (!win) return;
+  var root = document.documentElement;
+  win.querySelector('[data-max]').addEventListener('click', function () {
+    var on = root.classList.toggle('os-max');
+    try { sessionStorage.setItem('os-max', on ? '1' : '0'); } catch (e) {}
+  });
+  win.querySelector('[data-close]').addEventListener('click', function () { win.hidden = true; });
+  window.addEventListener('hashchange', function () {
+    if (!win.hidden) return;
+    win.hidden = false;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  });
+  var menu = document.querySelector('.os-mb details');
+  document.addEventListener('click', function (e) { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.open = false; });
+  if (!location.hash) win.querySelector('.os-body').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

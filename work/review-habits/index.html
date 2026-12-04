@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('os-max')==='1')document.documentElement.classList.add('os-max')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly review and review loop | Condor</title>
+<meta name="description" content="Learn what engineers ship each week, then hold my own PRs to it. 227 PRs reviewed.">
+<link rel="canonical" href="https://condortheburninator.github.io/work/review-habits/">
+<link rel="alternate" type="text/markdown" href="/work/review-habits.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Weekly review and review loop | Condor">
+<meta property="og:description" content="Learn what engineers ship each week, then hold my own PRs to it. 227 PRs reviewed.">
+<meta property="og:url" content="https://condortheburninator.github.io/work/review-habits/">
+<meta property="og:image" content="https://condortheburninator.github.io/assets/img/142630b6884a4ef1ca4d19142360a2a8.png">
+<meta name="theme-color" content="#100E26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;family=Noto+Sans+JP:wght@500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}dc-host{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
+html,body{height:100%}
+body{margin:0;background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px;font-family:Inter,system-ui,sans-serif}
+.os-mb{position:fixed;left:0;right:0;top:0;z-index:20;height:36px;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(16,14,38,.94);border-bottom:1px solid #2C2860;color:#E9E6FF;font-size:13px}
+.os-mb a,.os-mb summary{color:#E9E6FF;text-decoration:none}
+.os-mb a:hover,.os-mb summary:hover{color:#FFFFFF}
+.os-mb .os-logo{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;color:#FFFFFF}
+.os-mb .os-right{margin-left:auto;display:flex;gap:22px;align-items:center}
+.os-mb .os-jp{font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#C9C2FF}
+.os-mb details{position:relative}
+.os-mb summary{list-style:none;cursor:pointer}
+.os-mb summary::-webkit-details-marker{display:none}
+.os-mb details[open] summary{padding:3px 8px;margin:0 -8px;border-radius:4px;background:#2B1FFF;color:#FFFFFF}
+.os-drop{position:absolute;left:-8px;top:29px;width:340px;padding:6px;border-radius:0 0 8px 8px;background:#F4F2FF;border:1px solid #3A3577;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.os-drop a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;color:#14112E;font-size:13px}
+.os-drop a:hover,.os-drop a[aria-current]{background:#2B1FFF;color:#FFFFFF}
+.os-mini{flex:0 0 20px;height:20px;border-radius:3px;border:1px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.7}
+.os-cols{position:fixed;top:46px;z-index:1;display:grid;grid-template-columns:84px 84px;gap:8px 4px;align-items:start}
+.os-cols.os-l{left:12px}.os-cols.os-r{right:12px}
+.os-gl{grid-column:1/-1;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#C9C2FF}
+.os-tile{display:block;width:44px;height:44px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-ic{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:6px 4px;border-radius:6px;border:1px dashed transparent;color:#FFFFFF;font-size:12px;text-align:center;text-decoration:none;text-shadow:0 1px 2px #100E26;overflow-wrap:anywhere}
+.os-ic:hover{background:rgba(201,194,255,.08);color:#FFFFFF}
+.os-ic[aria-current]{border-color:#C9C2FF;background:rgba(201,194,255,.14)}
+.os-g,.os-f,.os-d{box-sizing:border-box;border:1.5px solid #C9C2FF;color:#C9C2FF;font-family:'JetBrains Mono',monospace}
+.os-g{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:6px;background:#1C1940;font-size:13px}
+.os-f{display:flex;align-items:flex-end;justify-content:center;width:36px;height:44px;padding-bottom:5px;border-radius:3px;background:#1C1940;font-size:9px}
+.os-d{position:relative;width:46px;height:36px;margin-top:8px;border-radius:2px 6px 4px 4px;background:#2B1FFF}
+.os-d::before{content:'';position:absolute;left:-1.5px;top:-8px;width:20px;height:8px;border:1.5px solid #C9C2FF;border-bottom:0;border-radius:4px 4px 0 0;background:#2B1FFF}
+.os-wall{grid-column:1/-1;justify-self:center;width:172px;margin-bottom:6px;pointer-events:none}
+.os-win{position:fixed;z-index:5;left:204px;right:204px;top:52px;bottom:18px;display:flex;flex-direction:column;background:#F4F2FF;border:1px solid #3A3577;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#14112E;view-transition-name:os-win}
+.os-max .os-win{left:0;right:0;top:36px;bottom:0;border-radius:0;border-width:0}
+.os-win[hidden]{display:none}
+.os-win.os-small{left:50%;right:auto;top:calc(50% + 18px);bottom:auto;width:min(660px,calc(100% - 420px));max-height:calc(100% - 70px);transform:translate(-50%,-50%)}
+.os-max .os-win.os-small{left:0;right:0;top:36px;bottom:0;width:auto;max-height:none;transform:none}
+.os-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;background:#E6E2FF;border-bottom:1px solid #C9C2FF;font-family:'JetBrains Mono',monospace;font-size:12px;color:#3A3577}
+.os-dot{flex:0 0 11px;height:11px;border-radius:50%;background:#B3ABEA}
+.os-title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-bar button{border:0;background:none;padding:2px 7px;font:inherit;font-size:14px;line-height:1;color:#4A4580;cursor:pointer;border-radius:4px}
+.os-bar button:hover{background:rgba(58,53,119,.14)}
+.os-vapor{flex:0 0 3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.os-body{flex:1;min-height:0;overflow:auto;outline:none;scroll-behavior:smooth}
+.os-body .desk{min-height:0!important;background:none!important}
+.os-body .desk>header,.os-body #md{display:none!important}
+.os-body .desk>div{padding:0!important;gap:0!important;max-width:none!important}
+.os-body .desk>div>main{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}
+.os-body .desk>div>main>div:first-child,.os-body .desk>div>main>div:first-child+.vapor{display:none!important}
+.os-body section[aria-label="Screens"]{align-items:center}
+.os-body section[aria-label="Screens"]>:not(.reel){width:844px;max-width:100%}
+@media (min-width:901px) and (max-width:1320px){.os-body section[aria-label="Screens"] .reel{zoom:.9}.os-body section[aria-label="Screens"]>:not(.reel){width:760px}}
+@media (min-width:901px){html,body{overflow:hidden}}
+@media (max-width:900px){.os-win.os-small{width:auto;max-height:none;transform:none}.os-cols,.os-bar button,.os-mb .os-right{display:none}.os-mb{overflow-x:auto}.os-win{position:static;margin-top:36px;border-radius:0;border-width:0;box-shadow:none}.os-body{overflow:visible}}
+</style>
+<style>
+body{margin:0;background:#100E26}
+a{color:#2B1FFF}a:hover{color:#1A12A8}
+.desk{background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px}
+.rays{background:repeating-conic-gradient(from 0deg at 80% 55%,rgba(201,194,255,.18) 0deg .3deg,transparent .3deg 3.6deg);-webkit-mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%);mask:radial-gradient(circle at 80% 55%,#000 0 20%,transparent 55%)}
+.art-duo{background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:cover;background-position:center 40%}
+.vapor{height:3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.reel{position:relative;width:842px;height:527px;border:1px solid #C9C2FF;border-radius:8px;overflow:hidden;background:#F4F2FF}
+.slide,.cap{position:absolute;inset:0;opacity:0;animation:fadeN 15s infinite}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+@keyframes fadeN{0%{opacity:0}2.67%{opacity:1}30.67%{opacity:1}35.33%{opacity:0}100%{opacity:0}}
+.tick{flex:1 1 0;height:3px;border-radius:2px;background:#DCD7FF;overflow:hidden}
+.tick span{display:block;height:100%;width:0;background:#2B1FFF;animation:fillN 15s infinite linear}
+@keyframes fillN{0%{width:0}33.33%{width:100%}33.43%{width:0}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.slide,.cap,.tick span{animation:none}.slide.d0,.cap.d0{opacity:1}}
+.roi{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid #DCD7FF}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://condortheburninator.github.io/#person",
+   "name": "Conner Ferguson",
+   "jobTitle": "AI engineer",
+   "url": "https://condortheburninator.github.io/",
+   "sameAs": [
+    "https://github.com/Condortheburninator",
+    "https://www.linkedin.com/in/connerferguson/",
+    "https://www.goodreads.com/user/show/16114291-condor"
+   ]
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://condortheburninator.github.io/work/review-habits/#work",
+   "name": "Weekly review and review loop",
+   "description": "Learn what engineers ship each week, then hold my own PRs to it. 227 PRs reviewed.",
+   "url": "https://condortheburninator.github.io/work/review-habits/",
+   "dateCreated": "2026-11-26",
+   "author": {
+    "@id": "https://condortheburninator.github.io/#person"
+   },
+   "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "text/markdown",
+    "contentUrl": "https://condortheburninator.github.io/work/review-habits.md"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="os-mb" aria-label="Site">
+  <a class="os-logo" href="/">CONDOR</a>
+  <details><summary>Work ▾</summary><div class="os-drop"><a href="/work/review-habits/" aria-current="page"><span class="os-mini" style="background-position: 70% 90%;"></span>Weekly review and review loop<span class="os-when">Nov 2026</span></a><a href="/work/slack-mapping/"><span class="os-mini" style="background-position: 20% 80%;"></span>Slack channel mapping<span class="os-when">Nov 2026</span></a><a href="/work/compliance-audits/"><span class="os-mini" style="background-position: 60% 20%;"></span>Compliance audits<span class="os-when">Oct 2026</span></a><a href="/work/plus-updates/"><span class="os-mini" style="background-position: 30% 55%;"></span>Plus weekly updates<span class="os-when">Oct 2026</span></a><a href="/work/account-events/"><span class="os-mini" style="background-position: 45% 40%;"></span>Win alerts<span class="os-when">Oct 2026</span></a><a href="/work/fee-recovery/"><span class="os-mini" style="background-position: 95% 10%;"></span>Fee recovery<span class="os-when">Sep 2026</span></a><a href="/work/abm-pages/"><span class="os-mini" style="background-position: 85% 70%;"></span>ABM landing pages<span class="os-when">Aug 2026</span></a><a href="/work/sonar/"><span class="os-mini" style="background-position: 10% 30%;"></span>SONAR<span class="os-when">May 2026</span></a><a href="/work/offboarding/"><span class="os-mini" style="background-position: 50% 60%;"></span>Offboarding<span class="os-when">Mar 2026</span></a></div></details>
+  <a href="/">About</a>
+  <a href="/teams/">By team</a>
+  <a href="/llms.txt">llms.txt</a>
+  <span class="os-right"><a href="https://github.com/Condortheburninator">GitHub</a><a href="https://www.linkedin.com/in/connerferguson/">LinkedIn</a><span class="os-jp" lang="ja">コンドル</span></span>
+</nav>
+<nav class="os-cols os-l" aria-label="Projects"><span class="os-gl">THE WORK · 9</span><a class="os-ic" href="/work/review-habits/" aria-current="page"><span class="os-tile" aria-hidden="true" style="background-position: 70% 90%;"></span><span>Review loop</span></a><a class="os-ic" href="/work/slack-mapping/"><span class="os-tile" aria-hidden="true" style="background-position: 20% 80%;"></span><span>Slack mapping</span></a><a class="os-ic" href="/work/compliance-audits/"><span class="os-tile" aria-hidden="true" style="background-position: 60% 20%;"></span><span>Compliance audits</span></a><a class="os-ic" href="/work/plus-updates/"><span class="os-tile" aria-hidden="true" style="background-position: 30% 55%;"></span><span>Plus updates</span></a><a class="os-ic" href="/work/account-events/"><span class="os-tile" aria-hidden="true" style="background-position: 45% 40%;"></span><span>Win alerts</span></a><a class="os-ic" href="/work/fee-recovery/"><span class="os-tile" aria-hidden="true" style="background-position: 95% 10%;"></span><span>Fee recovery</span></a><a class="os-ic" href="/work/abm-pages/"><span class="os-tile" aria-hidden="true" style="background-position: 85% 70%;"></span><span>ABM pages</span></a><a class="os-ic" href="/work/sonar/"><span class="os-tile" aria-hidden="true" style="background-position: 10% 30%;"></span><span>SONAR</span></a><a class="os-ic" href="/work/offboarding/"><span class="os-tile" aria-hidden="true" style="background-position: 50% 60%;"></span><span>Offboarding</span></a></nav>
+<nav class="os-cols os-r" aria-label="Sections and links"><img class="os-wall" src="/assets/img/58a573304d4fc109af33a960c1436b06.png" alt=""><a class="os-ic" href="/"><span class="os-f" aria-hidden="true">TXT</span><span>About me</span></a><a class="os-ic" href="/teams/"><span class="os-f" aria-hidden="true">SH</span><span>By team</span></a><a class="os-ic" href="/llms.txt"><span class="os-f" aria-hidden="true">TXT</span><span>llms.txt</span></a><a class="os-ic" href="https://github.com/Condortheburninator"><span class="os-f" aria-hidden="true">GIT</span><span>GitHub</span></a><a class="os-ic" href="https://www.linkedin.com/in/connerferguson/"><span class="os-g" aria-hidden="true">in</span><span>LinkedIn</span></a><a class="os-ic" href="https://www.goodreads.com/user/show/16114291-condor"><span class="os-g" aria-hidden="true">gr</span><span>Goodreads</span></a></nav>
+<div class="os-win" role="region" aria-label="Window">
+  <div class="os-bar"><span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span><span class="os-title">condortheburninator.github.io / work / review-habits</span><button type="button" data-max aria-label="Maximise window">□</button><button type="button" data-close aria-label="Close window">×</button></div>
+  <div class="os-vapor"></div>
+  <div class="os-body" tabindex="-1">
+
+
+<div class="desk" style="box-sizing: border-box; min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #14112E;">
+
+  <header style="position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 36px; padding: 0 18px; background: rgba(16,14,38,0.92); border-bottom: 1px solid #2C2860; color: #E9E6FF; font-size: 13px;">
+    <a href="/" style="font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0.08em; color: #FFFFFF; text-decoration: none;">CONDOR</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">Work</a>
+    <a href="/" style="color: #E9E6FF; text-decoration: none;">About</a>
+    <a href="/work/review-habits.md" style="color: #E9E6FF; text-decoration: none;">review-habits.md</a>
+    <span style="margin-left: auto; display: flex; gap: 14px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><span lang="ja" style="font-family: 'Noto Sans JP', sans-serif;">コンドル</span></span>
+  </header>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 24px 48px; align-items: flex-start; max-width: 1400px; margin: 0 auto;">
+    <main style="flex: 999 1 640px; min-width: 0; background: #F4F2FF; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #E6E2FF; border-bottom: 1px solid #C9C2FF;">
+        <span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span><span aria-hidden="true" style="width: 11px; height: 11px; border-radius: 50%; background: #B3ABEA;"></span>
+        <span style="flex: 1 1 auto; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #3A3577;">condortheburninator.github.io / work/review-habits</span>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+
+      <section style="position: relative; background: #100E26; color: #FFFFFF; overflow: hidden;">
+        <div aria-hidden="true" class="rays" style="position: absolute; inset: 0;"></div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; padding: 44px;">
+          <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 18px;">
+            <nav aria-label="Breadcrumb" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><a href="/" style="color: #C9C2FF;">work</a> / REVIEW · ENGINEERING PRACTICES · EVERY PR I SHIP</nav>
+            <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 64px; line-height: 1.02;">Learning From the Best, Then Holding My Own PRs to It</h1>
+            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DAD6FF; max-width: 580px;">I'm not a software engineer by training. Every week I read what engineers across the business ship and discuss, plus the articles and talks I've saved, pick one or two practices, and only count one as adopted once something enforces it. The biggest so far is a review loop: Claude and Codex review each branch, every Important finding gets fixed, and each fix comes with a check so the same bug can't come back.</p>
+          </div>
+          <div aria-hidden="true" class="art-duo" style="flex: 1 1 220px; max-width: 280px; aspect-ratio: 1 / 1; border-radius: 6px; border: 1px solid #3A3577;"></div>
+        </div>
+        <dl style="position: relative; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2C2860;">
+          <div style="padding: 16px 20px 18px 44px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">ROLE</dt><dd style="margin: 4px 0 0; font-size: 14px;">Built both, and run them every week</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">USED BY</dt><dd style="margin: 4px 0 0; font-size: 14px;">Every PR I ship</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">STACK</dt><dd style="margin: 4px 0 0; font-size: 14px;">Claude Code · Codex · GitHub · Slack</dd></div>
+          <div style="padding: 16px 20px 18px 20px;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">WHEN</dt><dd style="margin: 4px 0 0; font-size: 14px;">2026-08 → NOW</dd></div>
+        </dl>
+      </section>
+
+      <section aria-label="Results" style="background: #FFFFFF; border-bottom: 1px solid #DCD7FF; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;">
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">PRS REVIEWED</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #2B1FFF;">227</div><div style="font-size: 13px; color: #3A3577;">through the review loop in its first four weeks</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">IMPORTANT FINDINGS</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">464</div><div style="font-size: 13px; color: #3A3577;">caught and fixed before merge</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">READ AND REVIEWED</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">32</div><div style="font-size: 13px; color: #3A3577;">articles and talk transcripts, each down to one takeaway or dropped</div></div>
+        <div class="roi" style=" border-right: 0;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">PRACTICES ADOPTED</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">7 / 19</div><div style="font-size: 13px; color: #3A3577;">logged practices that now have a gate enforcing them, from 13 weekly reviews</div></div>
+      </section>
+
+      <section aria-label="What it unlocked" style="background: #100E26; color: #FFFFFF; padding: 28px 44px 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+          <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 36px;">What it unlocked</h2>
+          <span style="font-size: 14px; color: #DAD6FF; text-align: right;">Bugs get caught before merge, and the same kind doesn't come back.</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Fixes that stay fixed</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Each Important finding gets a test or rule, so the same kind of bug fails a check next time.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">A second opinion</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Codex reviews alongside Claude, a model that didn't write the code. The team's Claude plugin reminds anyone pushing to ask for one too.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Knows when to stop</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">After three rounds, or when a fix lands back in the same spot, a fresh agent zooms out and says ship, split or rethink.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Gates, not good intentions</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">ex. CI that fails closed, pushing only when the branch is current with main, one Claude review per PR.</div></div>
+        </div>
+      </section>
+
+      <section aria-label="Screens" style="padding: 32px 44px 36px; display: flex; flex-direction: column; gap: 12px;">
+        <div class="reel" role="img" aria-label="3 screens that change every five seconds: One branch, two rounds: findings merged, checked, fixed and guarded; Articles and talk transcripts, each kept to one line or dropped; A weekly review ends in one or two things to adopt. Demo data.">
+          <div class="slide d0" style="animation-delay: 0s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the review loop running on one branch, demo data">
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="margin: -20px -24px; height: 500px; background: #0E0C22; color: #E9E6FF; padding: 18px 22px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.7; display: flex; flex-direction: column;">
+        <div style="color: #A9A3E6;">╭─ Claude Code ── review-loop ─╮</div>
+        <div><span style="color: #7DF9FF;">❯</span> /review-loop</div>
+        <div style="color: #A9A3E6;">  fix/retry-on-429 · tier High (writes to an outside system)</div>
+        <div><span style="color: #6E68A8;">  checks  </span>pytest 48 passed · ruff clean</div>
+        <div style="margin-top: 6px;"><span style="color: #7DF9FF;">  Round 1</span><span style="color: #6E68A8;">  Claude + Codex · 4 findings</span></div>
+        <div style="white-space: pre;"><span style="color: #6E68A8;">    F1 </span><span style="color: #7DF9FF;">[Important][Both] </span><span>  retry enrols a contact twice</span></div><div style="white-space: pre; color: #A9A3E6;">         → fixed · guard: test retries are idempotent</div><div style="white-space: pre;"><span style="color: #6E68A8;">    F2 </span><span style="color: #7DF9FF;">[Important][Codex]</span><span>  a 429 with no Retry-After crashes</span></div><div style="white-space: pre; color: #A9A3E6;">         → confirmed by a refute agent · fixed · guard: test the missing header</div><div style="white-space: pre;"><span style="color: #6E68A8;">    F3 </span><span style="color: #6E68A8;">[Refuted][Claude]</span><span>  an empty batch reaches the API</span></div><div style="white-space: pre; color: #A9A3E6;">         → an upstream check already drops it</div><div style="white-space: pre;"><span style="color: #6E68A8;">    F4 </span><span style="color: #6E68A8;">[Nit]            </span><span>  rename the helper</span></div><div style="white-space: pre; color: #A9A3E6;">         → dropped, matches existing naming</div>
+        <div style="margin-top: 6px;"><span style="color: #7DF9FF;">  Round 2</span><span style="color: #6E68A8;">  delta only · </span>0 Important <span style="color: #7DF9FF;">✓ passed</span></div>
+        <div style="margin-top: 6px;"><span style="color: #7DF9FF;">❯</span> PR #412 opened · rounds, guards and refuted findings in the body</div>
+      </div>
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d1" style="animation-delay: 5s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the reading inbox of articles and talk transcripts with one-line takeaways, demo data">
+  
+  <div class="side" aria-hidden="true">
+    <div class="h" style="font-size: 13px; color: #2B1FFF;">Weekly review</div>
+    <div class="it on" style="width: 80%;"></div><div class="it" style="width: 60%;"></div><div class="it" style="width: 70%;"></div><div class="it" style="width: 50%;"></div><div class="it" style="width: 65%;"></div>
+  </div>
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; justify-content: space-between;"><span class="h" style="font-size: 22px;">Reading inbox</span><span style="font-size: 11px; color: #4A4580;">up to 5 a week · articles and talk transcripts</span></div>
+      <div style="display: flex; gap: 6px;"><span class="pill">Queue · 0</span><span class="pill" style="background: #14112E; color: #FFFFFF; border-color: #14112E;">Done · 32</span></div>
+      <div class="card" style="overflow: hidden;">
+        <table>
+          <thead><tr><th>READ</th><th>TYPE</th><th>ONE-LINE TAKEAWAY</th><th>WENT TO</th></tr></thead>
+          <tbody><tr><td style="font-weight: 600; font-size: 10px;">How a product team reviews code</td><td><span class="chip" style="background: #E6E2FF; color: #2B1FFF;">ARTICLE</span></td><td style="font-size: 10px;">Review only what changed after round 1, cap it at 3 rounds</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">ADOPTED</span></td></tr><tr><td style="font-weight: 600; font-size: 10px;">Agents and code that stays clean</td><td><span class="chip" style="background: #E6E2FF; color: #2B1FFF;">TALK</span></td><td style="font-size: 10px;">Give agents checks they can climb against, not just prompts</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">LOG ROW</span></td></tr><tr><td style="font-weight: 600; font-size: 10px;">Running user interviews</td><td><span class="chip" style="background: #E6E2FF; color: #2B1FFF;">ARTICLE</span></td><td style="font-size: 10px;">Ask about the last real time, then rank the problems</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">INTAKE</span></td></tr><tr><td style="font-weight: 600; font-size: 10px;">Small teams shipping with agents</td><td><span class="chip" style="background: #E6E2FF; color: #2B1FFF;">TALK</span></td><td style="font-size: 10px;">Tiny monitored pushes, and tell everyone who hit the same error</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">IDEA</span></td></tr><tr><td style="font-weight: 600; font-size: 10px;">Building a personal brand</td><td><span class="chip" style="background: #E6E2FF; color: #2B1FFF;">VIDEO</span></td><td style="font-size: 10px;">Career advice, not workflow</td><td><span class="chip" style="border: 1px solid #C9C2FF; color: #8C86C2;">DROPPED</span></td></tr></tbody>
+        </table>
+      </div>
+      <div style="font-size: 10px; color: #4A4580;">Paste a link, or a video's transcript under it. The weekly review reads it and keeps one line.</div>
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+          <div class="slide d2" style="animation-delay: 10s;"><dc-host data-board="Standin" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.si{box-sizing:border-box;width:800px;height:500px;overflow:hidden;background:#F4F2FF;color:#14112E;font-family:Inter,system-ui,sans-serif;font-size:13px;display:flex}
+.si *{box-sizing:border-box}
+.side{flex:0 0 150px;background:#E6E2FF;border-right:1px solid #C9C2FF;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+.side .it{height:8px;border-radius:4px;background:#C9C2FF}
+.side .on{background:#2B1FFF}
+.main{flex:1 1 auto;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+.k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#4A4580}
+.h{font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.02em}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:6px}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:18px;padding:0 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500}
+.pill{height:24px;padding:0 10px;border-radius:4px;border:1px solid #C9C2FF;background:#FFFFFF;display:inline-flex;align-items:center;font-size:11px}
+.btn{height:28px;padding:0 12px;border-radius:4px;background:#2B1FFF;color:#FFFFFF;display:inline-flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:.04em}
+.field{height:28px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;padding:0 10px;color:#8C86C2;font-size:11px}
+table{border-collapse:collapse;width:100%}
+th{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:#4A4580;text-align:left;font-weight:500;padding:7px 8px;background:#E6E2FF}
+td{padding:6px 8px;border-bottom:1px solid #E6E2FF;font-size:11px}
+</style>
+
+<div class="si" style="zoom: 1.0525;" role="img" aria-label="Redrawn stand-in of the weekly review with practices to adopt, demo data">
+  
+  <div class="side" aria-hidden="true">
+    <div class="h" style="font-size: 13px; color: #2B1FFF;">Weekly review</div>
+    <div class="it on" style="width: 80%;"></div><div class="it" style="width: 60%;"></div><div class="it" style="width: 70%;"></div><div class="it" style="width: 50%;"></div><div class="it" style="width: 65%;"></div>
+  </div>
+  
+  
+  <div class="main">
+
+    
+
+    
+
+    
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+      <div style="display: flex; align-items: baseline; justify-content: space-between;"><span class="h" style="font-size: 22px;">Weekly review · 2026-11-27</span><span style="font-size: 11px; color: #4A4580;">7 repos · 2 Slack channels · my AI usage</span></div>
+      <div style="display: flex; gap: 6px;"><span class="pill">What shipped</span><span class="pill">Discussing</span><span class="pill">My AI usage</span><span class="pill" style="background: #14112E; color: #FFFFFF; border-color: #14112E;">Adopt this week</span></div>
+      <div style="display: flex; gap: 12px;">
+        <div class="card" style="flex: 1 1 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;"><div class="k" style="font-size: 9px;">WHAT SHIPPED · 38 MERGED PRS</div><div class="mono" style="font-size: 10px;">ci: fail when the lockfile is stale</div><div class="mono" style="font-size: 10px;">lint at the edit, not in CI</div><div class="mono" style="font-size: 10px;">review once a PR is ready</div></div>
+        <div class="card" style="flex: 1 1 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px;"><div class="k" style="font-size: 9px;">MY AI USAGE</div><div style="font-size: 11px; line-height: 1.45;">Most friction: Claude pushing before the branch was current with main.</div></div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <table>
+          <thead><tr><th>#</th><th>PRACTICE</th><th>THE GATE THAT ENFORCES IT</th><th>STATUS</th></tr></thead>
+          <tbody><tr><td class="mono" style="font-size: 10px;">17</td><td style="font-weight: 600;">One Claude review per PR</td><td style="font-size: 10px;">review runs when a PR is ready, not on every push</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">DONE</span></td></tr><tr><td class="mono" style="font-size: 10px;">16</td><td style="font-weight: 600;">Push only when current with main</td><td style="font-size: 10px;">pre-push check</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">DONE</span></td></tr><tr><td class="mono" style="font-size: 10px;">15</td><td style="font-weight: 600;">Prune agent worktrees safely</td><td style="font-size: 10px;">cleanup script skips unmerged work</td><td><span class="chip" style="background: #2B1FFF; color: #FFFFFF;">DONE</span></td></tr><tr><td class="mono" style="font-size: 10px;">19</td><td style="font-weight: 600;">Migrations work on real-shaped rows</td><td style="font-size: 10px;">CI job on a seeded copy</td><td><span class="chip" style="border: 1px solid #2B1FFF; color: #2B1FFF;">PROPOSED</span></td></tr></tbody>
+        </table>
+      </div>
+    
+
+    
+  </div>
+</div>
+</template></dc-host></div>
+        </div>
+        <div style="display: flex; gap: 8px;"><span class="tick"><span style="animation-delay: 0s;"></span></span><span class="tick"><span style="animation-delay: 5s;"></span></span><span class="tick"><span style="animation-delay: 10s;"></span></span></div>
+        <div style="position: relative; height: 20px; font-size: 13px; color: #3A3577;">
+          <span class="cap d0" style="animation-delay: 0s;"><b style="color: #2B1FFF;">1</b> · One branch, two rounds: findings merged, checked, fixed and guarded</span>
+          <span class="cap d1" style="animation-delay: 5s;"><b style="color: #2B1FFF;">2</b> · Articles and talk transcripts, each kept to one line or dropped</span>
+          <span class="cap d2" style="animation-delay: 10s;"><b style="color: #2B1FFF;">3</b> · A weekly review ends in one or two things to adopt</span>
+        </div>
+        <div style="font-size: 12px; color: #4A4580;">Stand-ins with demo data.</div>
+      </section>
+
+      <section style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 24px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it works</h2>
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px;">
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#1 READ</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Five sources a week</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Merged PRs across the engineering repos, practice threads in Slack, my own AI usage and writing, and the articles and talk transcripts I've saved.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#2 ADOPT</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">One or two a week</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Each practice goes in a log. It only counts as done once a check, hook or CI rule enforces it.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#3 REVIEW</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Two models, one verdict</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">The repo's own checks run first. Then Claude and Codex review the branch, and an agent tries to disprove each finding.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#4 GUARD</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Fix it once</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Every Important finding gets the smallest fix plus a named guard: the test or rule that would catch it next time.</p></div>
+          <div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">#5 FEED BACK</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">The loop logs itself</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Each PR adds a row to a log, and the weekly review reads it to tune the loop.</p></div>
+        </div>
+      </section>
+
+      <section aria-label="Deep dives" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">Inside both loops</h2>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+            <a href="/work/review-habits/weekly-review/" aria-label="Open full size: How the weekly review works" style="display: block; width: 842px; height: 527px; overflow: hidden; border: 1px solid #C9C2FF; border-radius: 8px; background: #F4F2FF;"><dc-host data-board="DeepWeekly" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.dw{position:relative;width:1440px;height:900px;box-sizing:border-box;background-color:#F4F2FF;background-image:radial-gradient(#DCD7FF 1px,transparent 1px);background-size:20px 20px;color:#14112E;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.dw *{box-sizing:border-box}
+.ab{position:absolute}
+.osw{font-family:'Oswald',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#4A4580}
+.card{background:#FFFFFF;border:1px solid #C9C2FF;border-radius:8px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ct{font-family:'Oswald',sans-serif;font-weight:500;font-size:18px;letter-spacing:.03em;text-transform:uppercase}
+.ct span{font-family:Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:#4A4580;margin-left:8px}
+.row{display:flex;gap:10px;align-items:baseline;font-size:14px;line-height:1.4;color:#3A3577}
+.tag{flex:none;width:150px;font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 6px;border:1px solid #C9C2FF;border-radius:3px;background:#F4F2FF;color:#14112E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:5px;background:#2B1FFF;color:#FFFFFF;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+.st{flex:none;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;padding:1px 8px;border-radius:3px}
+.done{background:#2B1FFF;color:#FFFFFF}
+.prog{border:1px solid #2B1FFF;color:#2B1FFF}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.hl{outline:3px solid rgba(43,31,255,0);outline-offset:3px;animation:hl 11s linear infinite}
+@keyframes hl{0%,8%{outline-color:#2B1FFF;transform:translate(-3px,-3px)}9.5%,100%{outline-color:rgba(43,31,255,0);transform:none}}
+@keyframes hld{0%,8%{background:#2B1FFF;color:#FFFFFF}9.5%,100%{background:#E6E2FF;color:#14112E}}
+.march line,.march path,path.march{stroke-dasharray:9 7;animation:march .9s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion: reduce){.dw *,.dl *{animation:none !important}}
+</style>
+
+<div class="dw" style="zoom: 0.5847;" role="img" aria-label="How the weekly review works: read five sources, distil them, adopt one to three practices, and count one as done only once a standing check enforces it. Names and repos left out.">
+  <div class="ab k" style="left: 48px; top: 30px;">DEEP DIVE · WEEKLY REVIEW</div>
+  <h1 class="ab osw" style="left: 48px; top: 50px; margin: 0; font-weight: 300; font-size: 48px; line-height: 1;">How the weekly review works</h1>
+  <p class="ab" style="left: 48px; top: 108px; margin: 0; width: 1100px; font-size: 17px; color: #3A3577;">One run a week, read-only: it never posts. Shown with one real week, with names and repos left out.</p>
+
+  <div class="ab" style="left: 48px; top: 152px; display: flex; gap: 10px; align-items: center;"><span class="num">1</span><span class="ct">Read<span>five sources</span></span></div>
+  <div class="ab" style="left: 664px; top: 152px; display: flex; gap: 10px; align-items: center;"><span class="num">2</span><span class="ct">Distil</span></div>
+  <div class="ab" style="left: 1004px; top: 152px; display: flex; gap: 10px; align-items: center;"><span class="num">3</span><span class="ct">Adopt<span>at most 2 new a week</span></span></div>
+
+  
+    <div class="ab card hl" style="animation-delay: 0.0s; left: 48px; top: 182px; width: 562px; height: 104px;">
+      <div class="ct">What shipped<span>merged PRs in 7 engineering repos</span></div>
+      <div class="row"><span class="tag">ci rule</span><span>A skipped CI step now counts as failed</span></div><div class="row"><span class="tag">review skill</span><span>Review comments mined into a 38-rule skill</span></div>
+    </div>
+  
+    <div class="ab card hl" style="animation-delay: 1.1s; left: 48px; top: 294px; width: 562px; height: 104px;">
+      <div class="ct">What people discuss<span>two engineering Slack channels</span></div>
+      <div class="row"><span class="tag">worktrees</span><span>Prune agent worktrees safely: 59 down to 7</span></div><div class="row"><span class="tag">ci runners</span><span>CI on cheaper runners, 70%+ less</span></div>
+    </div>
+  
+    <div class="ab card hl" style="animation-delay: 2.2s; left: 48px; top: 406px; width: 562px; height: 104px;">
+      <div class="ct">My AI usage<span>usage report, review-loop log, skill evals</span></div>
+      <div class="row"><span class="tag">usage report</span><span>89 sessions, chats stuck waiting on me</span></div><div class="row"><span class="tag">review-loop log</span><span>96 runs, 76% passed by round 3</span></div>
+    </div>
+  
+    <div class="ab card hl" style="animation-delay: 3.3s; left: 48px; top: 518px; width: 562px; height: 104px;">
+      <div class="ct">My voice<span>my Slack, docs, meetings, edits to drafts</span></div>
+      <div class="row"><span class="tag">edits log</span><span>4 habits seen twice, 3 became skill edits</span></div><div class="row"><span class="tag">sent text</span><span>No AI tells in what I sent</span></div>
+    </div>
+  
+    <div class="ab card hl" style="animation-delay: 4.4s; left: 48px; top: 630px; width: 562px; height: 104px;">
+      <div class="ct">What I read<span>articles, plus talk and video transcripts</span></div>
+      <div class="row"><span class="tag">reading inbox</span><span>32 links cleared in one backlog pass</span></div><div class="row"><span class="tag">each one</span><span>a one-line takeaway, or dropped</span></div>
+    </div>
+  
+
+  <svg class="ab" width="1440" height="900" style="left: 0; top: 0; overflow: visible; pointer-events: none;" aria-hidden="true">
+    <defs><marker id="dwa" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#14112E"/></marker></defs>
+    <g class="march" stroke="#14112E" stroke-width="2" fill="none" marker-end="url(#dwa)">
+      <line x1="610" y1="234" x2="660" y2="234"/><line x1="610" y1="346" x2="660" y2="346"/><line x1="610" y1="458" x2="660" y2="458"/><line x1="610" y1="570" x2="660" y2="570"/><line x1="610" y1="682" x2="660" y2="682"/>
+      <line x1="944" y1="300" x2="1000" y2="300"/>
+      <line x1="944" y1="706" x2="1000" y2="706"/>
+      <line x1="1150" y1="448" x2="1150" y2="488"/>
+      <line x1="1236" y1="570" x2="1258" y2="570"/>
+    </g>
+  </svg>
+  <div class="ab" style="left: 950px; top: 272px; font-size: 12px; color: #4A4580;">practices</div>
+  <div class="ab" style="left: 950px; top: 678px; font-size: 12px; color: #4A4580;">one-off</div>
+  <div class="ab" style="left: 1160px; top: 460px; font-size: 12px; color: #4A4580;">commit to it</div>
+
+  <div class="ab card hl" style="animation-delay: 5.5s; left: 664px; top: 182px; width: 280px; height: 552px; background: #E6E2FF; gap: 14px; padding: 18px 20px;">
+    <div class="ct" style="font-size: 22px;">Distil</div>
+    <div style="font-size: 16px; line-height: 1.5; color: #3A3577;">1,944 PRs, 2 channels, 89 sessions and 32 reads in. <b style="color: #14112E;">3 practices out.</b></div>
+    <ul style="font-size: 15px; line-height: 1.45;">
+      <li>Keep only what has a lesson for us</li>
+      <li>Name the source: a PR, a channel or a read</li>
+      <li>Check claims about my setup before repeating them</li>
+      <li>Already in the log? Feed that row instead</li>
+      <li>One-off project work becomes a ticket</li>
+    </ul>
+    <div class="mono" style="margin-top: auto; background: #FFFFFF; border: 1px solid #C9C2FF; border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.7;"><span style="color: #4A4580;">IN </span> 1,944 PRs · 2 channels · 89 sessions · 32 reads<br><span style="color: #4A4580;">OUT</span> <b>3 practices · 1 ticket</b></div>
+  </div>
+
+  <div class="ab card hl" style="animation-delay: 6.6s; left: 1004px; top: 182px; width: 388px; height: 266px; padding: 0; overflow: hidden; border-color: #2B1FFF;">
+    <div style="padding: 9px 16px; background: #2B1FFF; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center;"><span class="ct" style="color: #FFFFFF;">Adopt this week</span><span class="mono" style="font-size: 11px;">1-3, SMALLEST STEP FIRST</span></div>
+    <div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; flex-direction: column; gap: 3px;"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center;"><span style="font-size: 15px; font-weight: 600;">1. Prune agent worktrees safely</span><span class="st done">DONE</span></div><div style="font-size: 13px; color: #4A4580;">from a Slack thread, built the same day</div></div><div style="display: flex; flex-direction: column; gap: 3px;"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center;"><span style="font-size: 15px; font-weight: 600;">2. Mine review ledgers into rules</span><span class="st prog">IN PROGRESS</span></div><div style="font-size: 13px; color: #4A4580;">from a teammate&#x27;s PR</div></div><div style="display: flex; flex-direction: column; gap: 3px;"><div style="display: flex; justify-content: space-between; gap: 8px; align-items: center;"><span style="font-size: 15px; font-weight: 600;">3. One hook file for Claude and Codex</span><span class="st done">DONE</span></div><div style="font-size: 13px; color: #4A4580;">from an engineering PR</div></div>
+    </div>
+  </div>
+
+  <div class="ab card hl" style="animation-delay: 7.7s; left: 1004px; top: 490px; width: 232px; height: 160px;">
+    <div class="ct">Adoption log</div>
+    <ul style="font-size: 13px; line-height: 1.4; color: #3A3577;"><li>At most 2 new rows a week</li><li>Finish one before adding more</li></ul>
+  </div>
+  <div class="ab card hl" style="animation-delay: 8.8s; left: 1260px; top: 490px; width: 132px; height: 160px; background: #14112E; border-color: #14112E; color: #FFFFFF; gap: 4px; padding: 10px 12px;">
+    <div class="ct" style="font-size: 14px; color: #FFFFFF;">Done = a standing check</div>
+    <div style="font-size: 12px; line-height: 1.45; color: #DAD6FF;">a weekly step<br>a pre-push hook<br>a CI rule<br>a CLAUDE.md rule</div>
+  </div>
+  <div class="ab card" style="left: 1004px; top: 678px; width: 388px; height: 56px; flex-direction: row; align-items: center; gap: 10px;">
+    <span class="ct" style="font-size: 15px;">Ticket candidates</span><span style="font-size: 13px; color: #4A4580;">one-off project work goes to Jira, not the log</span>
+  </div>
+
+  <div class="ab" style="left: 48px; top: 752px; width: 1344px; height: 128px; border: 1px solid #C9C2FF; border-radius: 8px; background: #E6E2FF; padding: 12px 16px;">
+    <div class="k" style="margin-bottom: 8px;">SAME RUN · HOUSEKEEPING</div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+      <div class="card" style="padding: 10px 14px; gap: 4px;"><div style="display: flex; justify-content: space-between; gap: 8px;"><span class="ct" style="font-size: 15px;">Prune worktrees</span><span class="mono" style="font-size: 11px; color: #2B1FFF;">46 removed · ~5.8 GB</span></div><div style="font-size: 13px; color: #3A3577;">Merged, clean ones go. Uncommitted work goes to a rescue branch</div></div><div class="card" style="padding: 10px 14px; gap: 4px;"><div style="display: flex; justify-content: space-between; gap: 8px;"><span class="ct" style="font-size: 15px;">Jira status check</span><span class="mono" style="font-size: 11px; color: #2B1FFF;">11 tickets corrected</span></div><div style="font-size: 13px; color: #3A3577;">My open tickets vs their PRs. Nothing moves without my OK</div></div><div class="card" style="padding: 10px 14px; gap: 4px;"><div style="display: flex; justify-content: space-between; gap: 8px;"><span class="ct" style="font-size: 15px;">Rerun skill evals</span><span class="mono" style="font-size: 11px; color: #2B1FFF;">voice skill 1.00 vs 0.64</span></div><div style="font-size: 13px; color: #3A3577;">Any skill that changed, scored with vs without it</div></div>
+    </div>
+  </div>
+</div>
+</template></dc-host></a>
+            <figcaption style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: #3A3577;"><span>The weekly review: read five sources, distil, adopt at most two, done only once a check enforces it</span><a href="/work/review-habits/weekly-review/" style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">open full size</a></figcaption>
+          </figure>
+          <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px;">
+            <a href="/work/review-habits/review-loop/" aria-label="Open full size: The review loop, running on its own" style="display: block; width: 842px; height: 527px; overflow: hidden; border: 1px solid #C9C2FF; border-radius: 8px; background: #F4F2FF;"><dc-host data-board="DeepLoop" style="display: block;"><template shadowrootmode="open"><style>
+body{margin:0}
+.dl{position:relative;width:1440px;height:900px;box-sizing:border-box;background-color:#F4F2FF;background-image:radial-gradient(#DCD7FF 1px,transparent 1px);background-size:20px 20px;color:#14112E;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.dl *{box-sizing:border-box}
+.ab{position:absolute}
+.osw{font-family:'Oswald',sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+.k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#4A4580}
+.step{position:absolute;width:240px;height:166px;background:#FFFFFF;border:1px solid #C9C2FF;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.dark{background:#14112E;border-color:#14112E;color:#FFFFFF}
+.sh{display:flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-weight:500;font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;flex:none}
+.rep{background:#2B1FFF;color:#FFFFFF}
+.once{background:#FFFFFF;color:#14112E;border:1px solid #14112E}
+ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.4;color:#3A3577}
+.dark ul{color:#DAD6FF}
+.note{font-size:12px;color:#2B1FFF;font-family:'JetBrains Mono',monospace;margin-top:auto}
+.lbl{position:absolute;font-size:12px;color:#4A4580}
+.hl{outline:3px solid rgba(43,31,255,0);outline-offset:3px;animation:hl 11s linear infinite}
+@keyframes hl{0%,8%{outline-color:#2B1FFF;transform:translate(-3px,-3px)}9.5%,100%{outline-color:rgba(43,31,255,0);transform:none}}
+@keyframes hld{0%,8%{background:#2B1FFF;color:#FFFFFF}9.5%,100%{background:#E6E2FF;color:#14112E}}
+.march line,.march path,path.march{stroke-dasharray:9 7;animation:march .9s linear infinite}
+@keyframes march{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion: reduce){.dw *,.dl *{animation:none !important}}
+</style>
+
+<div class="dl" style="zoom: 0.5847;" role="img" aria-label="The review loop: learn the repo, run checks, commit to a ledger, judge the danger, two reviewers, check each finding, fix and guard. A round with no Important findings ships as a ready PR that a person merges. Round 3, or the same spot again, triggers a zoom-out.">
+  <div class="ab k" style="left: 48px; top: 30px;">DEEP DIVE · REVIEW LOOP</div>
+  <h1 class="ab osw" style="left: 48px; top: 50px; margin: 0; font-weight: 300; font-size: 48px; line-height: 1;">The review loop, running on its own</h1>
+  <p class="ab" style="left: 48px; top: 108px; margin: 0; width: 1080px; font-size: 17px; color: #3A3577;">Starts once a change is done. Up to 3 rounds, and a round passes with no Important findings. Ends at a ready PR. Merging stays with a person.</p>
+  <div class="ab" style="right: 48px; top: 40px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #3A3577;"><span style="display: flex; gap: 8px; align-items: center;"><span class="n rep">2</span>repeats every round</span><span style="display: flex; gap: 8px; align-items: center;"><span class="n once">1</span>runs once</span></div>
+
+  
+    <div class="step hl" style="animation-delay: 0.0s; left: 48px; top: 160px;">
+      <div class="sh"><span class="n once">1</span>Learn the repo</div>
+      <ul><li>Checks = what its CI runs</li><li>One-way doors from its notes</li><li>PR template, any CI reviewer</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 1.1s; left: 324px; top: 160px;">
+      <div class="sh"><span class="n rep">2</span>Checks, then run it</div>
+      <ul><li>Tests, lint, typecheck first</li><li>Then run it in Docker</li><li>Shows me, then carries on</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 2.2s; left: 600px; top: 160px;">
+      <div class="sh"><span class="n rep">3</span>Commit and ledger</div>
+      <ul><li>One ledger per branch</li><li>Round 1: the whole branch</li><li>Later rounds: only what changed</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 3.3s; left: 876px; top: 160px;">
+      <div class="sh"><span class="n rep">4</span>Judge the danger</div>
+      <ul><li>High: one-way door, outside writes</li><li>Low: docs or tests, one reviewer</li><li>New table: grain and key checks</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 4.4s; left: 1152px; top: 160px;">
+      <div class="sh"><span class="n rep">5</span>Two reviewers</div>
+      <ul><li>Claude and Codex, in parallel</li><li>Same commit range for both</li><li>Same issue from both: one finding</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 5.5s; left: 1152px; top: 380px;">
+      <div class="sh"><span class="n rep">6</span>Check each finding</div>
+      <ul><li>Solo finds: an agent tries to disprove them</li><li>Only counts if prod can hit it</li></ul>
+      <div class="note">one week: 13% false alarms</div>
+    </div>
+  
+    <div class="step hl" style="animation-delay: 6.6s; left: 876px; top: 380px;">
+      <div class="sh"><span class="n rep">7</span>Fix and guard</div>
+      <ul><li>Smallest fix for each Important</li><li>Plus a test that fails without it</li><li>Put the bug back, see it go red</li></ul>
+      
+    </div>
+  
+    <div class="step hl" style="animation-delay: 8.8s; left: 324px; top: 380px;">
+      <div class="sh"><span class="n once">9</span>Ship it</div>
+      <ul><li>Behind main? Rebase, rerun checks</li><li>Push, open a ready PR</li><li>PR body: checks, rounds, guards</li></ul>
+      <div class="note">11 min to a ready PR, hands-off</div>
+    </div>
+  
+    <div class="step dark hl" style="animation-delay: 9.9s; left: 48px; top: 380px;">
+      <div class="sh"><span class="n rep">✓</span>A person merges</div>
+      <ul><li>Always a person</li><li>Then the ticket moves</li></ul>
+      
+    </div>
+  
+    <div class="step dark" style="left: 600px; top: 590px; height: 130px;">
+      <div class="sh"><span class="n rep">8</span>Zoom out</div>
+      <ul><li>Fresh model: plan, diff, ledger</li><li>Ship: list the risks, carry on</li><li>Split or rethink: stops for me</li></ul>
+      
+    </div>
+  
+    <div class="step" style="left: 48px; top: 590px; height: 130px;">
+      <div class="sh"><span class="n once">10</span>CI review comments</div>
+      <ul><li>One CI review, at PR open</li><li>Checked against the ledger</li><li>Fixes start the next round</li></ul>
+      
+    </div>
+  
+
+  <div class="ab" style="animation: hld 11s linear infinite; animation-delay: 7.7s; left: 600px; top: 380px; width: 240px; height: 150px; background: #E6E2FF; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 56px; font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 16px; letter-spacing: .03em; text-transform: uppercase;">Any Important this round?</div>
+
+  <svg class="ab" width="1440" height="900" style="left: 0; top: 0; overflow: visible; pointer-events: none;" aria-hidden="true">
+    <defs>
+      <marker id="dla" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#14112E"/></marker>
+      <marker id="dlb" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2B1FFF"/></marker>
+    </defs>
+    <g class="march" stroke="#14112E" stroke-width="2" fill="none" marker-end="url(#dla)">
+      <line x1="288" y1="235" x2="322" y2="235"/><line x1="564" y1="235" x2="598" y2="235"/><line x1="840" y1="235" x2="874" y2="235"/><line x1="1116" y1="235" x2="1150" y2="235"/>
+      <line x1="1272" y1="326" x2="1272" y2="378"/>
+      <line x1="1152" y1="455" x2="1118" y2="455"/><line x1="876" y1="455" x2="842" y2="455"/><line x1="600" y1="455" x2="566" y2="455"/><line x1="324" y1="455" x2="290" y2="455"/>
+      <line x1="720" y1="530" x2="720" y2="588"/>
+      <path d="M600 655 L444 655 L444 548"/>
+      <path d="M360 546 L360 655 L290 655"/>
+    </g>
+    <path class="march" d="M720 380 L720 354 L444 354 L444 328" stroke="#2B1FFF" stroke-width="2" fill="none" marker-end="url(#dlb)"/>
+  </svg>
+  <div class="lbl" style="left: 456px; top: 334px; color: #2B1FFF; font-weight: 600;">not yet, rounds 1-2: next round from step 2</div>
+  <div class="lbl mono" style="left: 568px; top: 432px; color: #2B1FFF; font-weight: 500;">PASS</div>
+  <div class="lbl" style="left: 732px; top: 552px; width: 150px;">round 3, or the same spot again</div>
+  <div class="lbl" style="left: 452px; top: 630px; font-weight: 600;">ship</div>
+  <div class="lbl" style="left: 296px; top: 630px;">comments land</div>
+  <div class="ab" style="left: 876px; top: 600px; width: 516px; font-size: 15px; line-height: 1.5; color: #3A3577;"><b style="color: #14112E;">One week:</b> 22 zoom-outs. 13 said ship, 7 split, 2 rethink. Each one I checked named a shared cause.</div>
+
+  <div class="ab" style="left: 48px; top: 736px; width: 1344px; height: 146px; border: 1px solid #C9C2FF; border-radius: 8px; background: #E6E2FF; padding: 12px 16px; display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 4px 24px;">
+    <div class="k" style="grid-column: 1 / 3;">HOW EACH FINDING IS TAGGED</div>
+    <div class="k">IT ONLY STOPS FOR ME WHEN</div>
+    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A3577;"><div><b style="display: inline-block; width: 96px; color: #14112E;">Important</b>both models, or a checker confirmed it: fixed now</div><div><b style="display: inline-block; width: 96px; color: #14112E;">Flag only</b>secrets, PII, access, metric meaning: my call</div><div><b style="display: inline-block; width: 96px; color: #14112E;">Uncertain</b>the checker couldn&#x27;t settle it: my call</div><div><b style="display: inline-block; width: 96px; color: #14112E;">Nit</b>cosmetic gets fixed, the rest is dropped</div></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A3577;"><div><b style="display: inline-block; width: 96px; color: #14112E;">Refuted</b>shown, with the checker&#x27;s reason</div><div><b style="display: inline-block; width: 96px; color: #14112E;">Pre-existing</b>not from this branch: to-do list</div><div><b style="display: inline-block; width: 96px; color: #14112E;">Repeat</b>already in the ledger: counted once</div></div>
+    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #3A3577;"><div>A finding touches a <b style="color: #14112E;">credential or secret</b></div><div>A zoom-out says <b style="color: #14112E;">split or rethink</b></div><div>It would touch <b style="color: #14112E;">main</b></div><div>Anything else: "needs your call" in the PR</div></div>
+  </div>
+</div>
+</template></dc-host></a>
+            <figcaption style="display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: #3A3577;"><span>The review loop: up to three rounds, a zoom-out when stuck, and a person always merges</span><a href="/work/review-habits/review-loop/" style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">open full size</a></figcaption>
+          </figure>
+      </section>
+
+      <section aria-label="How it got here" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
+        <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it got here</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid #C9C2FF;">
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2026-08</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">The first review</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Started reading what engineers ship. First adoption: SONAR's tests now run in CI and block the merge.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2026-08</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">A second opinion</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Shipped a Codex review skill and a pre-push reminder in the team's Claude plugin.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2026-09</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Weekly, not daily</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">A daily digest became a weekly review with a fixed list of repos and my own AI usage.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2026-11</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">The review loop</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Built after reading how the Claude Code team reviews code: rounds, a ledger per branch and a guard per fix.</span></li>
+          <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px; border-top: 2px solid #2B1FFF; margin-top: -2px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">2026-11 → NOW</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Tuned from its own log</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Added the zoom-out step after branches stuck on edge cases, and cut the Nit handling back when it felt overdesigned.</span></li>
+        </ol>
+      </section>
+
+      <nav aria-label="More work" style="padding: 20px 44px; background: #E6E2FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em;">
+        <a href="/" style="min-height: 44px; display: inline-flex; align-items: center;">← All work</a>
+        <a href="/work/slack-mapping/" style="min-height: 44px; display: inline-flex; align-items: center;">MAP · Slack channel mapping →</a>
+      </nav>
+    </main>
+
+    <aside id="md" aria-label="This page as Markdown" style="flex: 1 1 340px; min-width: 0; max-width: 420px; background: #0E0C22; border: 1px solid #3A3577; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.5);">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 9px 14px; background: #1C1940;">
+        <span style="flex: 1 1 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #B3ABEA;">review-habits.md</span>
+        <a href="/work/review-habits.md" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7DF9FF; min-height: 32px; display: inline-flex; align-items: center;">copy</a>
+      </div>
+      <div class="vapor" aria-hidden="true"></div>
+      <pre style="margin: 0; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E9E6FF; white-space: pre-wrap;"><span style="color: #A9A3E6;">---</span>
+<span style="color: #A9A3E6;">title: Weekly review and review loop</span>
+<span style="color: #A9A3E6;">verb: REVIEW</span>
+<span style="color: #A9A3E6;">used_by: [Every PR I ship]</span>
+<span style="color: #A9A3E6;">stack: [Claude Code, Codex, GitHub, Slack]</span>
+<span style="color: #A9A3E6;">when: 2026-08 → now</span>
+<span style="color: #A9A3E6;">done: 2026-11-26</span>
+<span style="color: #A9A3E6;">metric: 227 PRs through the review loop</span>
+<span style="color: #A9A3E6;">---</span>
+
+<span style="color: #7DF9FF;"># Learning from the best, then holding my own PRs to it</span>
+
+I'm not a software engineer by training. Every week I read what engineers across the business ship and discuss, pick one or two practices, and only count one as adopted once something enforces it. The biggest so far is a review loop for every branch I ship.
+
+<span style="color: #7DF9FF;">## Results</span>
+- 227 PRs through the review loop in its first four weeks
+- 464 Important findings caught before merge
+- 32 articles and talk transcripts read, each down to one takeaway or dropped
+- 7 of 19 logged practices adopted, each with a gate, from 13 weekly reviews
+
+<span style="color: #7DF9FF;">## Unlocked</span>
+- Fixes that stay fixed: each Important finding gets a test or rule (live)
+- A second opinion from a model that didn't write the code (live)
+- Knows when to stop: a zoom-out after round 3 says ship, split or rethink (live)
+- Gates, not good intentions (live)
+
+<span style="color: #7DF9FF;">## How it works</span>
+1. Read: merged PRs across engineering repos, Slack threads, my own AI usage and writing, saved articles and talk transcripts
+2. Adopt: one or two practices a week, done only when a gate exists
+3. Review: repo checks, then Claude and Codex, and an agent tries to disprove each finding
+4. Guard: fix each Important finding and name the test or rule that catches it next time
+5. Feed back: each PR logs a row, and the weekly review reads the log
+
+<span style="color: #7DF9FF;">## Deep dives</span>
+- How the weekly review works: read five sources, distil, adopt at most two a week, done only once a standing check enforces it
+- The review loop: learn the repo, checks, ledger, judge the danger, two reviewers, check each finding, fix and guard, up to 3 rounds, zoom out when stuck, a person merges</pre>
+      <div style="padding: 12px 18px 16px; font-size: 12px; line-height: 1.5; color: #A9A3E6; border-top: 1px solid #2C2860;">Served at <code style="color: #E9E6FF;">/work/review-habits.md</code> and listed in <code style="color: #E9E6FF;">/llms.txt</code>.</div>
+    </aside>
+  </div>
+</div>
+
+  </div>
+</div>
+<script>
+(function () {
+  var win = document.querySelector('.os-win');
+  if (!win) return;
+  var root = document.documentElement;
+  win.querySelector('[data-max]').addEventListener('click', function () {
+    var on = root.classList.toggle('os-max');
+    try { sessionStorage.setItem('os-max', on ? '1' : '0'); } catch (e) {}
+  });
+  win.querySelector('[data-close]').addEventListener('click', function () { win.hidden = true; });
+  window.addEventListener('hashchange', function () {
+    if (!win.hidden) return;
+    win.hidden = false;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  });
+  var menu = document.querySelector('.os-mb details');
+  document.addEventListener('click', function (e) { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.open = false; });
+  if (!location.hash) win.querySelector('.os-body').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

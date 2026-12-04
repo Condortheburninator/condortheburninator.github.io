@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{if(sessionStorage.getItem('os-max')==='1')document.documentElement.classList.add('os-max')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conner, AI engineer: a field guide to things I&#x27;ve built | Condor</title>
+<meta name="description" content="I&#x27;m an AI engineer with a background in supply chain analytics, data modelling, data architecture and data engineering. I build the tools, automations and data plumbing that let sales, success, finance and ops teams answer their own questions. Everything on this site is something I built and run, shown with demo data.">
+<link rel="canonical" href="https://condortheburninator.github.io/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conner, AI engineer: a field guide to things I&#x27;ve built | Condor">
+<meta property="og:description" content="I&#x27;m an AI engineer with a background in supply chain analytics, data modelling, data architecture and data engineering. I build the tools, automations and data plumbing that let sales, success, finance and ops teams answer their own questions. Everything on this site is something I built and run, shown with demo data.">
+<meta property="og:url" content="https://condortheburninator.github.io/">
+<meta property="og:image" content="https://condortheburninator.github.io/assets/img/142630b6884a4ef1ca4d19142360a2a8.png">
+<meta name="theme-color" content="#100E26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;amp;family=Inter:wght@400;500;600&amp;amp;family=JetBrains+Mono:wght@400;500&amp;amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+JP:wght@500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}dc-host{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
+html,body{height:100%}
+body{margin:0;background-color:#100E26;background-image:radial-gradient(rgba(201,194,255,.13) 1px,transparent 1px);background-size:22px 22px;font-family:Inter,system-ui,sans-serif}
+.os-mb{position:fixed;left:0;right:0;top:0;z-index:20;height:36px;box-sizing:border-box;display:flex;align-items:center;gap:22px;padding:0 18px;background:rgba(16,14,38,.94);border-bottom:1px solid #2C2860;color:#E9E6FF;font-size:13px}
+.os-mb a,.os-mb summary{color:#E9E6FF;text-decoration:none}
+.os-mb a:hover,.os-mb summary:hover{color:#FFFFFF}
+.os-mb .os-logo{font-family:'Oswald',sans-serif;font-weight:500;font-size:16px;letter-spacing:.08em;color:#FFFFFF}
+.os-mb .os-right{margin-left:auto;display:flex;gap:22px;align-items:center}
+.os-mb .os-jp{font-family:'Noto Sans JP',sans-serif;font-size:12px;color:#C9C2FF}
+.os-mb details{position:relative}
+.os-mb summary{list-style:none;cursor:pointer}
+.os-mb summary::-webkit-details-marker{display:none}
+.os-mb details[open] summary{padding:3px 8px;margin:0 -8px;border-radius:4px;background:#2B1FFF;color:#FFFFFF}
+.os-drop{position:absolute;left:-8px;top:29px;width:340px;padding:6px;border-radius:0 0 8px 8px;background:#F4F2FF;border:1px solid #3A3577;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.os-drop a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:4px;color:#14112E;font-size:13px}
+.os-drop a:hover,.os-drop a[aria-current]{background:#2B1FFF;color:#FFFFFF}
+.os-mini{flex:0 0 20px;height:20px;border-radius:3px;border:1px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.7}
+.os-cols{position:fixed;top:46px;z-index:1;display:grid;grid-template-columns:84px 84px;gap:8px 4px;align-items:start}
+.os-cols.os-l{left:12px}.os-cols.os-r{right:12px}
+.os-gl{grid-column:1/-1;padding:0 8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#C9C2FF}
+.os-tile{display:block;width:44px;height:44px;box-sizing:border-box;border-radius:5px;border:1.5px solid #C9C2FF;background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:320%}
+.os-ic{display:flex;flex-direction:column;align-items:center;gap:6px;width:84px;padding:6px 4px;border-radius:6px;border:1px dashed transparent;color:#FFFFFF;font-size:12px;text-align:center;text-decoration:none;text-shadow:0 1px 2px #100E26;overflow-wrap:anywhere}
+.os-ic:hover{background:rgba(201,194,255,.08);color:#FFFFFF}
+.os-ic[aria-current]{border-color:#C9C2FF;background:rgba(201,194,255,.14)}
+.os-g,.os-f,.os-d{box-sizing:border-box;border:1.5px solid #C9C2FF;color:#C9C2FF;font-family:'JetBrains Mono',monospace}
+.os-g{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:6px;background:#1C1940;font-size:13px}
+.os-f{display:flex;align-items:flex-end;justify-content:center;width:36px;height:44px;padding-bottom:5px;border-radius:3px;background:#1C1940;font-size:9px}
+.os-d{position:relative;width:46px;height:36px;margin-top:8px;border-radius:2px 6px 4px 4px;background:#2B1FFF}
+.os-d::before{content:'';position:absolute;left:-1.5px;top:-8px;width:20px;height:8px;border:1.5px solid #C9C2FF;border-bottom:0;border-radius:4px 4px 0 0;background:#2B1FFF}
+.os-wall{grid-column:1/-1;justify-self:center;width:172px;margin-bottom:6px;pointer-events:none}
+.os-win{position:fixed;z-index:5;left:204px;right:204px;top:52px;bottom:18px;display:flex;flex-direction:column;background:#F4F2FF;border:1px solid #3A3577;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);color:#14112E;view-transition-name:os-win}
+.os-max .os-win{left:0;right:0;top:36px;bottom:0;border-radius:0;border-width:0}
+.os-win[hidden]{display:none}
+.os-win.os-small{left:50%;right:auto;top:calc(50% + 18px);bottom:auto;width:min(660px,calc(100% - 420px));max-height:calc(100% - 70px);transform:translate(-50%,-50%)}
+.os-max .os-win.os-small{left:0;right:0;top:36px;bottom:0;width:auto;max-height:none;transform:none}
+.os-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:7px 10px 7px 14px;background:#E6E2FF;border-bottom:1px solid #C9C2FF;font-family:'JetBrains Mono',monospace;font-size:12px;color:#3A3577}
+.os-dot{flex:0 0 11px;height:11px;border-radius:50%;background:#B3ABEA}
+.os-title{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-bar button{border:0;background:none;padding:2px 7px;font:inherit;font-size:14px;line-height:1;color:#4A4580;cursor:pointer;border-radius:4px}
+.os-bar button:hover{background:rgba(58,53,119,.14)}
+.os-vapor{flex:0 0 3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
+.os-body{flex:1;min-height:0;overflow:auto;outline:none;scroll-behavior:smooth}
+.os-body .desk{min-height:0!important;background:none!important}
+.os-body .desk>header,.os-body #md{display:none!important}
+.os-body .desk>div{padding:0!important;gap:0!important;max-width:none!important}
+.os-body .desk>div>main{border:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important}
+.os-body .desk>div>main>div:first-child,.os-body .desk>div>main>div:first-child+.vapor{display:none!important}
+.os-body section[aria-label="Screens"]{align-items:center}
+.os-body section[aria-label="Screens"]>:not(.reel){width:844px;max-width:100%}
+@media (min-width:901px) and (max-width:1320px){.os-body section[aria-label="Screens"] .reel{zoom:.9}.os-body section[aria-label="Screens"]>:not(.reel){width:760px}}
+@media (min-width:901px){html,body{overflow:hidden}}
+@media (max-width:900px){.os-win.os-small{width:auto;max-height:none;transform:none}.os-cols,.os-bar button,.os-mb .os-right{display:none}.os-mb{overflow-x:auto}.os-win{position:static;margin-top:36px;border-radius:0;border-width:0;box-shadow:none}.os-body{overflow:visible}}
+</style>
+<style>
+a{color:#2B1FFF}a:hover{color:#1A12A8}
+.art{background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:cover;background-position:center 35%}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid #C9C2FF;border-radius:4px;background:#FFFFFF;font-size:12px}
+.btn{min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 18px;background:#2B1FFF;color:#FFFFFF;font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.06em;text-decoration:none;border-radius:3px}
+.btn:hover{color:#FFFFFF;background:#1A12A8}
+.ghost{min-height:38px;box-sizing:border-box;display:inline-flex;align-items:center;padding:0 16px;border:1px solid #2B1FFF;color:#2B1FFF;font-family:'JetBrains Mono',monospace;font-size:13px;text-decoration:none;border-radius:3px}
+.two{display:grid;grid-template-columns:1fr;gap:18px}
+.k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#4A4580}
+main ul{margin:0;padding-left:18px;columns:2;column-gap:28px}main li{margin-bottom:4px;break-inside:avoid}
+@media (max-width:760px){.two{grid-template-columns:1fr}.pad{padding:32px 20px !important}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://condortheburninator.github.io/#person",
+   "name": "Conner Ferguson",
+   "jobTitle": "AI engineer",
+   "url": "https://condortheburninator.github.io/",
+   "sameAs": [
+    "https://github.com/Condortheburninator",
+    "https://www.linkedin.com/in/connerferguson/",
+    "https://www.goodreads.com/user/show/16114291-condor"
+   ],
+   "description": "I'm an AI engineer with a background in supply chain analytics, data modelling, data architecture and data engineering. I build the tools, automations and data plumbing that let sales, success, finance and ops teams answer their own questions. Everything on this site is something I built and run, shown with demo data.",
+   "knowsAbout": [
+    "Claude Code",
+    "Python (uv)",
+    "dbt",
+    "Snowflake",
+    "n8n",
+    "Railway",
+    "Postgres",
+    "TypeScript",
+    "Omni",
+    "Slack"
+   ]
+  },
+  {
+   "@type": "ProfilePage",
+   "@id": "https://condortheburninator.github.io/#page",
+   "url": "https://condortheburninator.github.io/",
+   "mainEntity": {
+    "@id": "https://condortheburninator.github.io/#person"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://condortheburninator.github.io/#site",
+   "url": "https://condortheburninator.github.io/",
+   "name": "Condor: a field guide to things I've built",
+   "author": {
+    "@id": "https://condortheburninator.github.io/#person"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "Work, newest first",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://condortheburninator.github.io/work/review-habits/",
+     "name": "Weekly review and review loop"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://condortheburninator.github.io/work/slack-mapping/",
+     "name": "Slack channel mapping"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://condortheburninator.github.io/work/compliance-audits/",
+     "name": "Compliance audits"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://condortheburninator.github.io/work/plus-updates/",
+     "name": "Plus weekly updates"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://condortheburninator.github.io/work/account-events/",
+     "name": "Win alerts"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://condortheburninator.github.io/work/fee-recovery/",
+     "name": "Fee recovery"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "url": "https://condortheburninator.github.io/work/abm-pages/",
+     "name": "ABM landing pages"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "url": "https://condortheburninator.github.io/work/sonar/",
+     "name": "SONAR"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "url": "https://condortheburninator.github.io/work/offboarding/",
+     "name": "Offboarding"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="os-mb" aria-label="Site">
+  <a class="os-logo" href="/">CONDOR</a>
+  <details><summary>Work ▾</summary><div class="os-drop"><a href="/work/review-habits/"><span class="os-mini" style="background-position: 70% 90%;"></span>Weekly review and review loop<span class="os-when">Nov 2026</span></a><a href="/work/slack-mapping/"><span class="os-mini" style="background-position: 20% 80%;"></span>Slack channel mapping<span class="os-when">Nov 2026</span></a><a href="/work/compliance-audits/"><span class="os-mini" style="background-position: 60% 20%;"></span>Compliance audits<span class="os-when">Oct 2026</span></a><a href="/work/plus-updates/"><span class="os-mini" style="background-position: 30% 55%;"></span>Plus weekly updates<span class="os-when">Oct 2026</span></a><a href="/work/account-events/"><span class="os-mini" style="background-position: 45% 40%;"></span>Win alerts<span class="os-when">Oct 2026</span></a><a href="/work/fee-recovery/"><span class="os-mini" style="background-position: 95% 10%;"></span>Fee recovery<span class="os-when">Sep 2026</span></a><a href="/work/abm-pages/"><span class="os-mini" style="background-position: 85% 70%;"></span>ABM landing pages<span class="os-when">Aug 2026</span></a><a href="/work/sonar/"><span class="os-mini" style="background-position: 10% 30%;"></span>SONAR<span class="os-when">May 2026</span></a><a href="/work/offboarding/"><span class="os-mini" style="background-position: 50% 60%;"></span>Offboarding<span class="os-when">Mar 2026</span></a></div></details>
+  <a href="/">About</a>
+  <a href="/teams/">By team</a>
+  <a href="/llms.txt">llms.txt</a>
+  <span class="os-right"><a href="https://github.com/Condortheburninator">GitHub</a><a href="https://www.linkedin.com/in/connerferguson/">LinkedIn</a><span class="os-jp" lang="ja">コンドル</span></span>
+</nav>
+<nav class="os-cols os-l" aria-label="Projects"><span class="os-gl">THE WORK · 9</span><a class="os-ic" href="/work/review-habits/"><span class="os-tile" aria-hidden="true" style="background-position: 70% 90%;"></span><span>Review loop</span></a><a class="os-ic" href="/work/slack-mapping/"><span class="os-tile" aria-hidden="true" style="background-position: 20% 80%;"></span><span>Slack mapping</span></a><a class="os-ic" href="/work/compliance-audits/"><span class="os-tile" aria-hidden="true" style="background-position: 60% 20%;"></span><span>Compliance audits</span></a><a class="os-ic" href="/work/plus-updates/"><span class="os-tile" aria-hidden="true" style="background-position: 30% 55%;"></span><span>Plus updates</span></a><a class="os-ic" href="/work/account-events/"><span class="os-tile" aria-hidden="true" style="background-position: 45% 40%;"></span><span>Win alerts</span></a><a class="os-ic" href="/work/fee-recovery/"><span class="os-tile" aria-hidden="true" style="background-position: 95% 10%;"></span><span>Fee recovery</span></a><a class="os-ic" href="/work/abm-pages/"><span class="os-tile" aria-hidden="true" style="background-position: 85% 70%;"></span><span>ABM pages</span></a><a class="os-ic" href="/work/sonar/"><span class="os-tile" aria-hidden="true" style="background-position: 10% 30%;"></span><span>SONAR</span></a><a class="os-ic" href="/work/offboarding/"><span class="os-tile" aria-hidden="true" style="background-position: 50% 60%;"></span><span>Offboarding</span></a></nav>
+<nav class="os-cols os-r" aria-label="Sections and links"><img class="os-wall" src="/assets/img/58a573304d4fc109af33a960c1436b06.png" alt=""><a class="os-ic" href="/" aria-current="page"><span class="os-f" aria-hidden="true">TXT</span><span>About me</span></a><a class="os-ic" href="/teams/"><span class="os-f" aria-hidden="true">SH</span><span>By team</span></a><a class="os-ic" href="/llms.txt"><span class="os-f" aria-hidden="true">TXT</span><span>llms.txt</span></a><a class="os-ic" href="https://github.com/Condortheburninator"><span class="os-f" aria-hidden="true">GIT</span><span>GitHub</span></a><a class="os-ic" href="https://www.linkedin.com/in/connerferguson/"><span class="os-g" aria-hidden="true">in</span><span>LinkedIn</span></a><a class="os-ic" href="https://www.goodreads.com/user/show/16114291-condor"><span class="os-g" aria-hidden="true">gr</span><span>Goodreads</span></a></nav>
+<div class="os-win os-small" role="region" aria-label="Window">
+  <div class="os-bar"><span class="os-dot"></span><span class="os-dot"></span><span class="os-dot"></span><span class="os-title">condortheburninator.github.io /</span><button type="button" data-max aria-label="Maximise window">□</button><button type="button" data-close aria-label="Close window">×</button></div>
+  <div class="os-vapor"></div>
+  <div class="os-body" tabindex="-1">
+
+
+<main class="pad" style="padding: 28px 34px 32px; display: flex; flex-direction: column; gap: 20px; font-family: Inter, system-ui, sans-serif; color: #14112E;">
+  <div style="display: flex; gap: 18px; align-items: center;">
+    <div class="art" role="img" aria-label="Audubon's condor, cropped" style="flex: 0 0 76px; height: 76px; border-radius: 8px; border: 1px solid #C9C2FF;"></div>
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+
+      <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">Hey, I&#x27;m Conner</h1>
+      <div style="font-size: 15px; color: #3A3577;">AI engineer</div>
+    </div>
+  </div>
+  <p style="margin: 0; font-size: 15px; line-height: 1.55;">I&#x27;m an AI engineer with a background in supply chain analytics, data modelling, data architecture and data engineering. I build the tools, automations and data plumbing that let sales, success, finance and ops teams answer their own questions. Everything on this site is something I built and run, shown with demo data.</p>
+  <div class="two">
+    <div style="display: flex; flex-direction: column; gap: 12px;"><div class="k">WHAT I WORK WITH</div><div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip">Claude Code</span><span class="chip">Python (uv)</span><span class="chip">dbt</span><span class="chip">Snowflake</span><span class="chip">n8n</span><span class="chip">Railway</span><span class="chip">Postgres</span><span class="chip">TypeScript</span><span class="chip">Omni</span><span class="chip">Slack</span></div>
+      <div class="k" style="margin-top: 12px;">CURRENTLY LEARNING</div><div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="chip" style="border-color: #2B1FFF; color: #2B1FFF;">DuckDB</span><span class="chip" style="border-color: #2B1FFF; color: #2B1FFF;">agents and evals</span><span class="chip" style="border-color: #2B1FFF; color: #2B1FFF;">vector databases</span></div></div>
+    <div style="display: flex; flex-direction: column; gap: 12px;"><div class="k">OFF THE CLOCK</div><ul style="font-size: 14px; line-height: 1.4;"><li>800+ books read since 2013 (all genres)</li><li>Hiking</li><li>Metal concerts</li><li>Bodyweight training</li><li>A below-average guitar player</li><li>Lived in 9 countries (Egypt twice) and 5 US states</li></ul></div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px;"><a href="https://github.com/Condortheburninator" class="btn">GITHUB</a><a href="https://www.linkedin.com/in/connerferguson/" class="btn">LINKEDIN</a><a href="https://www.goodreads.com/user/show/16114291-condor" class="ghost">goodreads</a><a href="/about.md" class="ghost">about.md</a></div>
+  <div style="padding-top: 14px; border-top: 1px solid #DCD7FF; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.5; color: #4A4580;">
+    <span>Readable by AI too: point your assistant at <a href="/llms.txt">/llms.txt</a>. Each project also has a Markdown twin with the same facts.</span>
+    <span>Art: John James Audubon, <i>Californian Vulture</i> (1838), public domain. Screens use demo data and numbers are rounded.</span>
+  </div>
+</main>
+
+  </div>
+</div>
+<script>
+(function () {
+  var win = document.querySelector('.os-win');
+  if (!win) return;
+  var root = document.documentElement;
+  win.querySelector('[data-max]').addEventListener('click', function () {
+    var on = root.classList.toggle('os-max');
+    try { sessionStorage.setItem('os-max', on ? '1' : '0'); } catch (e) {}
+  });
+  win.querySelector('[data-close]').addEventListener('click', function () { win.hidden = true; });
+  window.addEventListener('hashchange', function () {
+    if (!win.hidden) return;
+    win.hidden = false;
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  });
+  var menu = document.querySelector('.os-mb details');
+  document.addEventListener('click', function (e) { if (menu && menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu) menu.open = false; });
+  if (!location.hash) win.querySelector('.os-body').focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

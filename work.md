@@ -1,0 +1,14 @@
+# A field guide to things I've built
+
+Screens use demo data. Numbers are rounded.
+
+## Work, newest first
+- [Weekly review and review loop](https://condortheburninator.github.io/work/review-habits.md) (2026-11, EVERY PR I SHIP): Learn what engineers ship each week, then hold my own PRs to it. 227 PRs reviewed.
+- [Slack channel mapping](https://condortheburninator.github.io/work/slack-mapping.md) (2026-11, ONBOARDING · CS): Tied every customer Slack channel to its Salesforce account. 4,800 channels mapped.
+- [Compliance audits](https://condortheburninator.github.io/work/compliance-audits.md) (2026-10, COMPLIANCE): Checks whether SMS subscribers really opted in. 2× audits, same team.
+- [Plus weekly updates](https://condortheburninator.github.io/work/plus-updates.md) (2026-10, PLUS): Two days of copy-paste, now a Slack command. 2 days → 30 min a week.
+- [Win alerts](https://condortheburninator.github.io/work/account-events.md) (2026-10, CS · PLUS): Wins posted to the right CSM, from one timeline per account. one timeline per account.
+- [Fee recovery](https://condortheburninator.github.io/work/fee-recovery.md) (2026-09, FINANCE): Cancels the subscriptions churned merchants left running, every month. ~$336k a year.
+- [ABM landing pages](https://condortheburninator.github.io/work/abm-pages.md) (2026-08, BDR · EVENTS): A page made for one merchant, in about a minute. 3,591 live pages.
+- [SONAR](https://condortheburninator.github.io/work/sonar.md) (2026-05, SALES DEV): Rates every Shopify merchant before a rep has to. Co-built with a teammate. 51% of Q3 BDR pipeline touched.
+- [Offboarding](https://condortheburninator.github.io/work/offboarding.md) (2026-03, FINANCE): Turned off what churned merchants left behind. ~$1M a year, estimated.
