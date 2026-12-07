@@ -3,6 +3,7 @@
 Screens use demo data. Numbers are rounded.
 
 ## Work, newest first
+- [Outbound Bub](https://condortheburninator.github.io/work/outbound-bub.md) (2026-11, SALES DEV): Cold email from each BDR's own Gmail, on a rhythm. 50 untouched accounts reached.
 - [Weekly review and review loop](https://condortheburninator.github.io/work/review-habits.md) (2026-11, EVERY PR I SHIP): Learn what engineers ship each week, then hold my own PRs to it. 227 PRs reviewed.
 - [Slack channel mapping](https://condortheburninator.github.io/work/slack-mapping.md) (2026-11, ONBOARDING · CS): Tied every customer Slack channel to its Salesforce account. 4,800 channels mapped.
 - [Compliance audits](https://condortheburninator.github.io/work/compliance-audits.md) (2026-10, COMPLIANCE): Checks whether SMS subscribers really opted in. 2× audits, same team.
