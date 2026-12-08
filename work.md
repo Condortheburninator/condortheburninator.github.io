@@ -11,5 +11,6 @@ Screens use demo data. Numbers are rounded.
 - [Win alerts](https://condortheburninator.github.io/work/account-events.md) (2026-10, CS · PLUS): Wins posted to the right CSM, from one timeline per account. one timeline per account.
 - [Fee recovery](https://condortheburninator.github.io/work/fee-recovery.md) (2026-09, FINANCE): Cancels the subscriptions churned merchants left running, every month. ~$336k a year.
 - [ABM landing pages](https://condortheburninator.github.io/work/abm-pages.md) (2026-08, BDR · EVENTS): A page made for one merchant, in about a minute. 3,591 live pages.
+- [Buoy](https://condortheburninator.github.io/work/buoy.md) (2026-05, SONAR · BD · COMPLIANCE): SONAR's shared SMS inbox: every brand's texts, off reps' own phones. 20,169 brand texts kept.
 - [SONAR](https://condortheburninator.github.io/work/sonar.md) (2026-05, SALES DEV): Rates every Shopify merchant before a rep has to. Co-built with a teammate. 51% of Q3 BDR pipeline touched.
 - [Offboarding](https://condortheburninator.github.io/work/offboarding.md) (2026-03, FINANCE): Turned off what churned merchants left behind. ~$1M a year, estimated.
