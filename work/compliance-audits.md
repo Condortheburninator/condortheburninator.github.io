@@ -26,3 +26,8 @@ Capture → Analyse → Review → Report → Verify
 ## Versions
 Spreadsheets → a script (laptops) → Upgrades
 → Audit Desk (hosted, version 3)
+
+## Audit tracking
+No template → Vitally (2024-09)
+→ Asana, one source of truth (2025-01)
+→ completion time and SLA reporting (2025-10 → now)
