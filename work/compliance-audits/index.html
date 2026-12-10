@@ -96,21 +96,14 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
 .art-duo{background-image:url(/assets/img/142630b6884a4ef1ca4d19142360a2a8.png);background-size:cover;background-position:center 40%}
 .vapor{height:3px;background:linear-gradient(90deg,#FF9ECF,#C9C2FF 50%,#7DF9FF)}
 .reel{position:relative;width:842px;height:527px;border:1px solid #C9C2FF;border-radius:8px;overflow:hidden;background:#F4F2FF}
-.slide{position:absolute;inset:0;opacity:0;animation:fade3 15s infinite}
-.cap{position:absolute;inset:0;opacity:0;animation:fade3 15s infinite}
-.s2{animation-delay:5s}.s3{animation-delay:10s}
-@keyframes fade3{0%{opacity:0}3%{opacity:1}31%{opacity:1}35%{opacity:0}100%{opacity:0}}
-@keyframes fadeY{0%{opacity:0}4%{opacity:1}46%{opacity:1}54%{opacity:0}100%{opacity:0}}
-@keyframes fadeX{0%{opacity:0}2%{opacity:1}23%{opacity:1}27%{opacity:0}100%{opacity:0}}
-.tick{flex:1 1 0;height:3px;border-radius:2px;background:#DCD7FF;overflow:hidden}
-.tick span{display:block;height:100%;width:0;background:#2B1FFF;animation:fill3 15s infinite linear}
-@keyframes fill3{0%{width:0}33.3%{width:100%}33.4%{width:0}100%{width:0}}
-@keyframes fillY{0%{width:0}50%{width:100%}50.1%{width:0}100%{width:0}}
-@keyframes fillX{0%{width:0}25%{width:100%}25.1%{width:0}100%{width:0}}
-@media (prefers-reduced-motion:reduce){.slide,.cap,.tick span{animation:none}.slide.s1,.cap.s1{opacity:1}}
-.roi{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid #DCD7FF}
+.slide,.cap{position:absolute;inset:0;opacity:0;animation:fadeN 15s infinite}
 .slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-.tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;padding:2px 5px;border-radius:3px;background:#E6E2FF;color:#3A22D6;margin-left:6px;vertical-align:middle}
+@keyframes fadeN{0%{opacity:0}2.67%{opacity:1}30.67%{opacity:1}35.33%{opacity:0}100%{opacity:0}}
+.tick{flex:1 1 0;height:3px;border-radius:2px;background:#DCD7FF;overflow:hidden}
+.tick span{display:block;height:100%;width:0;background:#2B1FFF;animation:fillN 15s infinite linear}
+@keyframes fillN{0%{width:0}33.33%{width:100%}33.43%{width:0}100%{width:0}}
+@media (prefers-reduced-motion:reduce){.slide,.cap,.tick span{animation:none}.slide.d0,.cap.d0{opacity:1}}
+.roi{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid #DCD7FF}
 </style>
 <script type="application/ld+json">
 {
@@ -189,49 +182,49 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
           <div style="flex: 2 1 380px; display: flex; flex-direction: column; gap: 18px;">
             <nav aria-label="Breadcrumb" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9C2FF;"><a href="/" style="color: #C9C2FF;">work</a> / AUDIT · COMPLIANCE · VERSION 3</nav>
             <h1 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 64px; line-height: 1.02;">Consent Audits, Start to Finish</h1>
-            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DAD6FF; max-width: 560px;">Audit volume doubled. The team didn't. Version 3 is one hosted site that runs an audit end to end, from capturing every opt-in to verifying subscribers.</p>
+            <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #DAD6FF; max-width: 580px;">Audit volume doubled. The team didn't. Version 3 is one hosted site that runs an audit end to end, from capturing every opt-in to verifying subscribers.</p>
           </div>
           <div aria-hidden="true" class="art-duo" style="flex: 1 1 220px; max-width: 280px; aspect-ratio: 1 / 1; border-radius: 6px; border: 1px solid #3A3577;"></div>
         </div>
         <dl style="position: relative; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #2C2860;">
           <div style="padding: 16px 20px 18px 44px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">ROLE</dt><dd style="margin: 4px 0 0; font-size: 14px;">Lead: design, build, rollout</dd></div>
-          <div style="padding: 16px 20px 18px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">USED BY</dt><dd style="margin: 4px 0 0; font-size: 14px;">Compliance audit analysts</dd></div>
-          <div style="padding: 16px 20px 18px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">STACK</dt><dd style="margin: 4px 0 0; font-size: 14px;">Python · Next.js · Postgres · Snowflake · Railway</dd></div>
-          <div style="padding: 16px 20px 18px;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">WHEN</dt><dd style="margin: 4px 0 0; font-size: 14px;">Version 3 since 2026-10</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">USED BY</dt><dd style="margin: 4px 0 0; font-size: 14px;">Compliance audit analysts</dd></div>
+          <div style="padding: 16px 20px 18px 20px; border-right: 1px solid #2C2860;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">STACK</dt><dd style="margin: 4px 0 0; font-size: 14px;">Python · Next.js · Postgres · Snowflake · Railway</dd></div>
+          <div style="padding: 16px 20px 18px 20px;"><dt style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #A9A3E6;">WHEN</dt><dd style="margin: 4px 0 0; font-size: 14px;">Version 3 since 2026-10</dd></div>
         </dl>
       </section>
 
       <section aria-label="Results" style="background: #FFFFFF; border-bottom: 1px solid #DCD7FF; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr;">
-        <div class="roi"><div class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">AUDIT VOLUME</div><div style="font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 56px; line-height: 1; color: #2B1FFF;">2×</div><div style="font-size: 13px; color: #3A3577;">audits, same team</div></div>
-        <div class="roi" style=""><div class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">ANALYST TIME</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">~805 hrs</div><div style="font-size: 13px; color: #3A3577;">a year recovered, about 0.4 of a person</div></div>
-        <div class="roi" style=""><div class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">CLICKS STEP</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">135 → ~0</div><div style="font-size: 13px; color: #3A3577;">minutes per audit, now pulled automatically</div></div>
-        <div class="roi" style="border-right: 0;"><div class="mono" style="font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">ONE SITE</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">9 tools</div><div style="font-size: 13px; color: #3A3577;">5 audit steps and 4 utilities, moved off laptops in 1-2 weeks</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">AUDIT VOLUME</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1; color: #2B1FFF;">2×</div><div style="font-size: 13px; color: #3A3577;">audits, same team</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">ANALYST TIME</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">~805 hrs</div><div style="font-size: 13px; color: #3A3577;">a year recovered, about 0.4 of a person</div></div>
+        <div class="roi" style=""><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">CLICKS STEP</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">135 → ~0</div><div style="font-size: 13px; color: #3A3577;">minutes per audit, now pulled automatically</div></div>
+        <div class="roi" style=" border-right: 0;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #4A4580;">ONE SITE</div><div style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1;">9 tools</div><div style="font-size: 13px; color: #3A3577;">5 audit steps and 4 utilities, moved off laptops in 1-2 weeks</div></div>
       </section>
 
       <section aria-label="What it unlocked" style="background: #100E26; color: #FFFFFF; padding: 28px 44px 32px; display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
           <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 36px;">What it unlocked</h2>
-          <span style="font-size: 14px; color: #DAD6FF;">More audits without more analysts, and a record of every one.</span>
+          <span style="font-size: 14px; color: #DAD6FF; text-align: right;">More audits without more analysts, and a record of every one.</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
-          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 24px; margin: 6px 0;">One site, no VPN</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Analysts sign in with company Google. Data comes from the warehouse, so no laptop credentials.</div></div>
-          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 24px; margin: 6px 0;">An audit trail built in</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Every query is tagged with the person who ran it.</div></div>
-          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 24px; margin: 6px 0;">Audits avoided, counted</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Shops cleared without a full audit show up on a dashboard.</div></div>
-          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF9ECF;">NEXT</div><div style="font-family: 'Oswald', sans-serif; font-size: 24px; margin: 6px 0;">Capture for everyone</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Harvestor out of beta, so nobody captures on one shared Mac.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">One site, no VPN</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Analysts sign in with company Google. Data comes from the warehouse, so no laptop credentials.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">An audit trail built in</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Every query is tagged with the person who ran it.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px; background: rgba(43,31,255,0.12);"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7DF9FF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Audits avoided, counted</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Shops cleared without a full audit show up on a dashboard.</div></div>
+          <div style="border: 1px solid #3A3577; border-radius: 8px; padding: 18px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #FF9ECF;">NEXT</div><div style="font-family: 'Oswald', sans-serif; font-size: 23px; margin: 6px 0; line-height: 1.1;">Capture for everyone</div><div style="font-size: 14px; color: #DAD6FF; line-height: 1.5;">Harvestor out of beta, so nobody captures on one shared Mac.</div></div>
         </div>
       </section>
 
       <section aria-label="Screens" style="padding: 32px 44px 36px; display: flex; flex-direction: column; gap: 12px;">
-        <div class="reel" role="img" aria-label="Three real screens that change every five seconds: an Analysor run showing where 2,240 subscribers landed, the five-step audit flow, and the new audit form. Demo data.">
-          <div class="slide s1"><img src="/assets/img/a6ab63f16064f4ba11477f65619784b1.png" alt=""></div>
-          <div class="slide s2"><img src="/assets/img/0917f4030325ecae8be8012f7da828b1.png" alt=""></div>
-          <div class="slide s3"><img src="/assets/img/3f2623cea22dcd8046a57d9f90f68cb5.png" alt=""></div>
+        <div class="reel" role="img" aria-label="3 screens that change every five seconds: The Analysor: where every subscriber&#x27;s consent came from; Five steps and four utilities, one site; Every audit starts from a shop. Demo data.">
+          <div class="slide d0" style="animation-delay: 0s;"><img src="/assets/img/a6ab63f16064f4ba11477f65619784b1.png" alt=""></div>
+          <div class="slide d1" style="animation-delay: 5s;"><img src="/assets/img/0917f4030325ecae8be8012f7da828b1.png" alt=""></div>
+          <div class="slide d2" style="animation-delay: 10s;"><img src="/assets/img/3f2623cea22dcd8046a57d9f90f68cb5.png" alt=""></div>
         </div>
-        <div style="display: flex; gap: 8px;"><span class="tick"><span></span></span><span class="tick"><span class="s2" style="animation-delay: 5s;"></span></span><span class="tick"><span class="s3" style="animation-delay: 10s;"></span></span></div>
+        <div style="display: flex; gap: 8px;"><span class="tick"><span style="animation-delay: 0s;"></span></span><span class="tick"><span style="animation-delay: 5s;"></span></span><span class="tick"><span style="animation-delay: 10s;"></span></span></div>
         <div style="position: relative; height: 20px; font-size: 13px; color: #3A3577;">
-          <span class="cap s1"><b style="color: #2B1FFF;">1</b> · The Analysor: where every subscriber's consent came from</span>
-          <span class="cap s2"><b style="color: #2B1FFF;">2</b> · Five steps and four utilities, one site</span>
-          <span class="cap s3"><b style="color: #2B1FFF;">3</b> · Every audit starts from a shop</span>
+          <span class="cap d0" style="animation-delay: 0s;"><b style="color: #2B1FFF;">1</b> · The Analysor: where every subscriber's consent came from</span>
+          <span class="cap d1" style="animation-delay: 5s;"><b style="color: #2B1FFF;">2</b> · Five steps and four utilities, one site</span>
+          <span class="cap d2" style="animation-delay: 10s;"><b style="color: #2B1FFF;">3</b> · Every audit starts from a shop</span>
         </div>
         <div style="font-size: 12px; color: #4A4580;">Real screens from a local copy with demo data. The Analysor run is on an invented shop with made-up subscribers.</div>
       </section>
@@ -249,7 +242,7 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
 
       <section aria-label="How it got here" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
         <h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">How it got here</h2>
-        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid #C9C2FF;">
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid #C9C2FF;">
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">BEFORE</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Folders and spreadsheets</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Exports compared by hand, screenshots saved one at a time.</span></li>
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">V1</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">A script on laptops</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">A desktop app each analyst ran. It stopped working when the VPN broke.</span></li>
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">V2 · 2026-05</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">Upgrades</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Clicks pulled automatically, source lists filtered, the deck built for you.</span></li>
@@ -257,9 +250,9 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
         </ol>
       </section>
 
-      <section aria-label="Audit tracking" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 20px;">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;"><h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">Where every audit is</h2><span style="font-size: 14px; color: #3A3577; max-width: 560px;">Before the tooling, the team needed one answer to where each audit is and how long it has been there. Every report and SLA check since runs on it.</span></div>
-        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid #C9C2FF;">
+      <section aria-label="Audit tracking" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;"><h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">Where every audit is</h2><span style="font-size: 14px; color: #3A3577; max-width: 600px;">Before the tooling, the team needed one answer to where each audit is and how long it has been there. Every report and SLA check since runs on it.</span></div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid #C9C2FF;">
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">BEFORE</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">No template</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Each analyst tracked audits their own way, across a CRM and a spreadsheet. Old notes got overwritten and nothing was timed.</span></li>
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2024-09 · VITALLY</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">A shared template</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Mapped the audit end to end, then cleaned up the projects, templates and first dashboard with the Compliance team.</span></li>
           <li style="padding: 14px 16px 0 0; display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">2025-01 · ASANA</span><span style="font-family: 'Oswald', sans-serif; font-size: 21px;">One source of truth</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Vitally couldn't open an audit before a contract was signed. Wrote the move plan, built the template, backfilled every audit and trained the team in about a week.</span></li>
@@ -279,13 +272,13 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
         <a href="/work/compliance-audits.md" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #7DF9FF; min-height: 32px; display: inline-flex; align-items: center;">copy</a>
       </div>
       <div class="vapor" aria-hidden="true"></div>
-      <pre style="margin: 0; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E9E6FF; white-space: pre-wrap;"><span style="color: #A9A3E6;">---
-title: Compliance audits
-verb: AUDIT
-used_by: [Compliance audit analysts]
-stack: [Python, Next.js, Postgres, Snowflake]
-metric: 2× audits, same team
----</span>
+      <pre style="margin: 0; padding: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; color: #E9E6FF; white-space: pre-wrap;"><span style="color: #A9A3E6;">---</span>
+<span style="color: #A9A3E6;">title: Compliance audits</span>
+<span style="color: #A9A3E6;">verb: AUDIT</span>
+<span style="color: #A9A3E6;">used_by: [Compliance audit analysts]</span>
+<span style="color: #A9A3E6;">stack: [Python, Next.js, Postgres, Snowflake]</span>
+<span style="color: #A9A3E6;">metric: 2× audits, same team</span>
+<span style="color: #A9A3E6;">---</span>
 
 <span style="color: #7DF9FF;"># Consent audits, start to finish</span>
 
