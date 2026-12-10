@@ -49,7 +49,11 @@ body{margin:0;background-color:#100E26;background-image:radial-gradient(rgba(201
 .os-ic{display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;width:84px;padding:6px 4px;border-radius:6px;border:1px dashed transparent;color:#FFFFFF;font-size:12px;line-height:1.25;text-align:center;text-decoration:none;text-shadow:0 1px 2px #100E26;overflow-wrap:anywhere}
 .os-ic>span:last-child{max-width:100%;min-height:2.5em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .os-ic:hover{background:rgba(201,194,255,.08);color:#FFFFFF}
-.os-ic[aria-current]{border-color:#C9C2FF;background:rgba(201,194,255,.14)}
+body:has(.os-ic[aria-current]) .os-ic:not([aria-current]) :is(.os-tile,.os-f,.os-g){filter:brightness(.55)}
+body:has(.os-ic[aria-current]) .os-ic:not([aria-current])>span:last-child{color:#A9A3E6}
+body:has(.os-ic[aria-current]) .os-ic:not([aria-current]):is(:hover,:focus-visible) :is(.os-tile,.os-f,.os-g){filter:none}
+body:has(.os-ic[aria-current]) .os-ic:not([aria-current]):is(:hover,:focus-visible)>span:last-child{color:#FFFFFF}
+.os-ic[aria-current]>span:last-child{font-weight:700}
 .os-g,.os-f,.os-d{box-sizing:border-box;border:1.5px solid #C9C2FF;color:#C9C2FF;font-family:'JetBrains Mono',monospace}
 .os-g{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;background:#1C1940;font-size:13px}
 .os-f{display:flex;align-items:flex-end;justify-content:center;width:36px;height:44px;padding-bottom:5px;border-radius:3px;background:#1C1940;font-size:9px}
@@ -238,8 +242,14 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
         </div>
       </section>
 
+      <section aria-label="AI attribution ledger" style="padding: 8px 44px 40px; display: flex; flex-direction: column; gap: 22px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;"><h2 style="margin: 0; font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px;">Who gets the credit</h2><span style="font-size: 14px; color: #3A3577; max-width: 600px;">Reps credit a deal by hand, so most of the help AI gave never showed up. SONAR now keeps its own record of every lookup and action a rep takes through it.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;"><div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid #DCD7FF; border-radius: 10px; background: #FFFFFF;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">SONAR TOUCHED</span><span style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.05; color: #2B1FFF;">193 of 378</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">Q3 BDR opportunities had a SONAR lookup or action before booking</span></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid #DCD7FF; border-radius: 10px; background: #FFFFFF;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">REP-FILLED FIELD</span><span style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.05; color: #14112E;">34</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">of the same opportunities, credited by the field reps fill in</span></div><div style="display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid #DCD7FF; border-radius: 10px; background: #FFFFFF;"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8C86C2;">FIRST DAY</span><span style="font-family: 'Oswald', sans-serif; font-weight: 300; font-size: 44px; line-height: 1.05; color: #14112E;">806 calls</span><span style="font-size: 13px; color: #3A3577; line-height: 1.5;">from 13 reps in the ledger's first 19 hours, each one recorded</span></div></div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;"><div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">One row per call</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Who asked, when, which tool, what came back, and every account, contact and deal it touched.</p></div><div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">Facts now, rules later</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">The ledger keeps facts only. Sourced vs assisted and the counting windows live in the report, so they can change without losing history.</p></div><div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">LIVE</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">No added wait</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">Written off to the side, on its own small pool. Matched the assistant's own log one for one.</p></div><div style="display: flex; flex-direction: column; gap: 8px; border-top: 2px solid #2B1FFF; padding-top: 12px;"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #2B1FFF;">TEST</div><div style="font-family: 'Oswald', sans-serif; font-size: 21px; line-height: 1.1;">A holdout to prove it</div><p style="margin: 0; font-size: 13px; line-height: 1.55; color: #3A3577;">100 accounts worked by the AI agent, 100 left alone, so the lift is measured, not assumed.</p></div></div>
+      </section>
+
       <nav aria-label="More work" style="padding: 20px 44px; background: #E6E2FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: 'Oswald', sans-serif; font-size: 16px; letter-spacing: 0.04em;">
-        <a href="/work/cs-decks/" style="min-height: 44px; display: inline-flex; align-items: center;">← PRESENT · CS decks</a>
+        <a href="/work/snowflake-costs/" style="min-height: 44px; display: inline-flex; align-items: center;">← CUT · Snowflake cost cut</a>
         <a href="/work/offboarding/" style="min-height: 44px; display: inline-flex; align-items: center;">OFFBOARD · Offboarding churned merchants →</a>
       </nav>
     </main>
@@ -275,7 +285,12 @@ a{color:#2B1FFF}a:hover{color:#1A12A8}
 - AI assistant reads Salesforce + Outreach (live)
 
 <span style="color: #7DF9FF;">## How it works</span>
-Scan → Observe → Narrate → Activate → Relay</pre>
+Scan → Observe → Narrate → Activate → Relay
+
+<span style="color: #7DF9FF;">## Who gets the credit</span>
+- AI attribution ledger: one row per call a rep makes through SONAR (live since 2026-10)
+- Q3: SONAR touched 193 of 378 BDR opportunities before booking, the rep-filled field credited 34
+- Holdout test: 100 accounts worked by the AI agent, 100 left alone</pre>
       <div style="padding: 12px 18px 16px; font-size: 12px; line-height: 1.5; color: #A9A3E6; border-top: 1px solid #2C2860;">Served at <code style="color: #E9E6FF;">/work/sonar.md</code> and listed in <code style="color: #E9E6FF;">/llms.txt</code>.</div>
     </aside>
   </div>

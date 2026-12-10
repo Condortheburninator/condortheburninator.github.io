@@ -24,3 +24,8 @@ metric: 33,442 accounts rated
 
 ## How it works
 Scan → Observe → Narrate → Activate → Relay
+
+## Who gets the credit
+- AI attribution ledger: one row per call a rep makes through SONAR (live since 2026-10)
+- Q3: SONAR touched 193 of 378 BDR opportunities before booking, the rep-filled field credited 34
+- Holdout test: 100 accounts worked by the AI agent, 100 left alone
